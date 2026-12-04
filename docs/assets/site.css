@@ -531,6 +531,7 @@ b, .num, .octet, .ledger b, .cost-n, .lab-sum, .row-meta, td.mono {
   text-transform: uppercase;
   color: var(--ink-4);
 }
+.brand-logo { width: 24px; height: 24px; flex: none; align-self: center; }
 .brand-mark {
   position: relative;
   width: 21px;
