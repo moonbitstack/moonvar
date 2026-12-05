@@ -9,6 +9,7 @@
 /// One decimal number in, every encoding out, as JSON.
 ///
 /// `bits` is the prefix width handed to `prefix`.
+#export_name("probe")
 pub fn probe(text : String, bits : Int32) -> String {
   let value = match parse_u64(text) {
     Some(v) => v
@@ -122,6 +123,7 @@ pub fn probe(text : String, bits : Int32) -> String {
 ///
 /// Each reader is given the whole run, so a refusal is the reader's own answer and not
 /// an artefact of the page trimming its input.
+#export_name("scan")
 pub fn scan(text : String, bits : Int32) -> String {
   let bytes = match parse_hex(text) {
     Some(b) => b
