@@ -29,7 +29,7 @@ fn frame(payload : BytesView) -> Bytes {
   // The length is itself a QUIC varint, so a short payload costs one octet; appending it
   // to the buffer the payload is going into saves writing it out and copying it in.
   @quic.write(buf, payload.length().to_uint64())
-  buf.write_bytes(payload.to_owned())
+  buf.write_bytesview(payload.to_owned())
   buf.to_bytes()
 }
 
