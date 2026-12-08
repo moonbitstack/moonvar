@@ -111,6 +111,111 @@
 <li><a href="#lenenc-size">size</a></li>
 <li><a href="#lenenc-Refused">Refused</a></li>
 </ol></li></ol>
+<ol><li><a href="#slice-top">slice</a><ol class="sub">
+<li><a href="#slice-ByteSource">ByteSource</a></li>
+<li><a href="#slice-BytesSource">BytesSource</a></li>
+<li><a href="#slice-Cursor">Cursor</a></li>
+<li><a href="#slice-MutByteSlice">MutByteSlice</a></li>
+<li><a href="#slice-Order">Order</a></li>
+<li><a href="#slice-SegmentedSource">SegmentedSource</a></li>
+<li><a href="#slice-SliceWriter">SliceWriter</a></li>
+<li><a href="#slice-Words128">Words128</a></li>
+<li><a href="#slice-Words256">Words256</a></li>
+<li><a href="#slice-BytesSource-of">BytesSource::of</a></li>
+<li><a href="#slice-Cursor-of">Cursor::of</a></li>
+<li><a href="#slice-MutByteSlice-alloc">MutByteSlice::alloc</a></li>
+<li><a href="#slice-MutByteSlice-from_bytes">MutByteSlice::from_bytes</a></li>
+<li><a href="#slice-MutByteSlice-of">MutByteSlice::of</a></li>
+<li><a href="#slice-SegmentedSource-of">SegmentedSource::of</a></li>
+<li><a href="#slice-SliceWriter-of">SliceWriter::of</a></li>
+<li><a href="#slice-Words128-from_u64">Words128::from_u64</a></li>
+<li><a href="#slice-Words128-zero">Words128::zero</a></li>
+<li><a href="#slice-Words256-zero">Words256::zero</a></li>
+<li><a href="#slice-Words128-encode">Words128::encode</a></li>
+<li><a href="#slice-Words256-encode">Words256::encode</a></li>
+<li><a href="#slice-Words128-decode">Words128::decode</a></li>
+<li><a href="#slice-Words256-decode">Words256::decode</a></li>
+<li><a href="#slice-Cursor-is_empty">Cursor::is_empty</a></li>
+<li><a href="#slice-Cursor-pos">Cursor::pos</a></li>
+<li><a href="#slice-Cursor-read_bytes">Cursor::read_bytes</a></li>
+<li><a href="#slice-Cursor-read_f32">Cursor::read_f32</a></li>
+<li><a href="#slice-Cursor-read_f64">Cursor::read_f64</a></li>
+<li><a href="#slice-Cursor-read_i16">Cursor::read_i16</a></li>
+<li><a href="#slice-Cursor-read_i32">Cursor::read_i32</a></li>
+<li><a href="#slice-Cursor-read_i64">Cursor::read_i64</a></li>
+<li><a href="#slice-Cursor-read_i8">Cursor::read_i8</a></li>
+<li><a href="#slice-Cursor-read_u128">Cursor::read_u128</a></li>
+<li><a href="#slice-Cursor-read_u16">Cursor::read_u16</a></li>
+<li><a href="#slice-Cursor-read_u24">Cursor::read_u24</a></li>
+<li><a href="#slice-Cursor-read_u256">Cursor::read_u256</a></li>
+<li><a href="#slice-Cursor-read_u32">Cursor::read_u32</a></li>
+<li><a href="#slice-Cursor-read_u64">Cursor::read_u64</a></li>
+<li><a href="#slice-Cursor-read_u8">Cursor::read_u8</a></li>
+<li><a href="#slice-Cursor-remaining">Cursor::remaining</a></li>
+<li><a href="#slice-Cursor-rest">Cursor::rest</a></li>
+<li><a href="#slice-MutByteSlice-get">MutByteSlice::get</a></li>
+<li><a href="#slice-MutByteSlice-get_f32">MutByteSlice::get_f32</a></li>
+<li><a href="#slice-MutByteSlice-get_f64">MutByteSlice::get_f64</a></li>
+<li><a href="#slice-MutByteSlice-get_i16">MutByteSlice::get_i16</a></li>
+<li><a href="#slice-MutByteSlice-get_i32">MutByteSlice::get_i32</a></li>
+<li><a href="#slice-MutByteSlice-get_i64">MutByteSlice::get_i64</a></li>
+<li><a href="#slice-MutByteSlice-get_i8">MutByteSlice::get_i8</a></li>
+<li><a href="#slice-MutByteSlice-get_u128">MutByteSlice::get_u128</a></li>
+<li><a href="#slice-MutByteSlice-get_u16">MutByteSlice::get_u16</a></li>
+<li><a href="#slice-MutByteSlice-get_u24">MutByteSlice::get_u24</a></li>
+<li><a href="#slice-MutByteSlice-get_u256">MutByteSlice::get_u256</a></li>
+<li><a href="#slice-MutByteSlice-get_u32">MutByteSlice::get_u32</a></li>
+<li><a href="#slice-MutByteSlice-get_u64">MutByteSlice::get_u64</a></li>
+<li><a href="#slice-MutByteSlice-get_u8">MutByteSlice::get_u8</a></li>
+<li><a href="#slice-MutByteSlice-is_empty">MutByteSlice::is_empty</a></li>
+<li><a href="#slice-MutByteSlice-length">MutByteSlice::length</a></li>
+<li><a href="#slice-SliceWriter-pos">SliceWriter::pos</a></li>
+<li><a href="#slice-SliceWriter-remaining">SliceWriter::remaining</a></li>
+<li><a href="#slice-read_bytes_at">read_bytes_at</a></li>
+<li><a href="#slice-read_exact_at">read_exact_at</a></li>
+<li><a href="#slice-MutByteSlice-copy_from">MutByteSlice::copy_from</a></li>
+<li><a href="#slice-MutByteSlice-copy_from_slice">MutByteSlice::copy_from_slice</a></li>
+<li><a href="#slice-MutByteSlice-fill">MutByteSlice::fill</a></li>
+<li><a href="#slice-MutByteSlice-put_f32">MutByteSlice::put_f32</a></li>
+<li><a href="#slice-MutByteSlice-put_f64">MutByteSlice::put_f64</a></li>
+<li><a href="#slice-MutByteSlice-put_i16">MutByteSlice::put_i16</a></li>
+<li><a href="#slice-MutByteSlice-put_i32">MutByteSlice::put_i32</a></li>
+<li><a href="#slice-MutByteSlice-put_i64">MutByteSlice::put_i64</a></li>
+<li><a href="#slice-MutByteSlice-put_i8">MutByteSlice::put_i8</a></li>
+<li><a href="#slice-MutByteSlice-put_u128">MutByteSlice::put_u128</a></li>
+<li><a href="#slice-MutByteSlice-put_u16">MutByteSlice::put_u16</a></li>
+<li><a href="#slice-MutByteSlice-put_u24">MutByteSlice::put_u24</a></li>
+<li><a href="#slice-MutByteSlice-put_u256">MutByteSlice::put_u256</a></li>
+<li><a href="#slice-MutByteSlice-put_u32">MutByteSlice::put_u32</a></li>
+<li><a href="#slice-MutByteSlice-put_u64">MutByteSlice::put_u64</a></li>
+<li><a href="#slice-MutByteSlice-put_u8">MutByteSlice::put_u8</a></li>
+<li><a href="#slice-MutByteSlice-set">MutByteSlice::set</a></li>
+<li><a href="#slice-SliceWriter-write_bytes">SliceWriter::write_bytes</a></li>
+<li><a href="#slice-SliceWriter-write_f32">SliceWriter::write_f32</a></li>
+<li><a href="#slice-SliceWriter-write_f64">SliceWriter::write_f64</a></li>
+<li><a href="#slice-SliceWriter-write_i16">SliceWriter::write_i16</a></li>
+<li><a href="#slice-SliceWriter-write_i32">SliceWriter::write_i32</a></li>
+<li><a href="#slice-SliceWriter-write_i64">SliceWriter::write_i64</a></li>
+<li><a href="#slice-SliceWriter-write_i8">SliceWriter::write_i8</a></li>
+<li><a href="#slice-SliceWriter-write_slice">SliceWriter::write_slice</a></li>
+<li><a href="#slice-SliceWriter-write_u128">SliceWriter::write_u128</a></li>
+<li><a href="#slice-SliceWriter-write_u16">SliceWriter::write_u16</a></li>
+<li><a href="#slice-SliceWriter-write_u24">SliceWriter::write_u24</a></li>
+<li><a href="#slice-SliceWriter-write_u256">SliceWriter::write_u256</a></li>
+<li><a href="#slice-SliceWriter-write_u32">SliceWriter::write_u32</a></li>
+<li><a href="#slice-SliceWriter-write_u64">SliceWriter::write_u64</a></li>
+<li><a href="#slice-SliceWriter-write_u8">SliceWriter::write_u8</a></li>
+<li><a href="#slice-SliceWriter-written">SliceWriter::written</a></li>
+<li><a href="#slice-Words128-write">Words128::write</a></li>
+<li><a href="#slice-Words256-write">Words256::write</a></li>
+<li><a href="#slice-Cursor-seek">Cursor::seek</a></li>
+<li><a href="#slice-Cursor-skip">Cursor::skip</a></li>
+<li><a href="#slice-MutByteSlice-sub">MutByteSlice::sub</a></li>
+<li><a href="#slice-MutByteSlice-to_array">MutByteSlice::to_array</a></li>
+<li><a href="#slice-MutByteSlice-to_bytes">MutByteSlice::to_bytes</a></li>
+<li><a href="#slice-SliceWriter-seek">SliceWriter::seek</a></li>
+<li><a href="#slice-Refused">Refused</a></li>
+</ol></li></ol>
   </aside>
 
   <div class="api-body">
@@ -118,11 +223,11 @@
       <p class="eyebrow">Reference</p>
       <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:0.7rem">API</h1>
       <p class="lede">
-        Every public function, value and error of the five packages. A signature is what the
+        Every public function, value and error of moonvar's packages. A signature is what the
         compiler reports for the package, and the note under it is the one written beside the
         code; both come from the sources in this repository.
       </p>
-      <p class="tiny dim" style="margin-top:0.8rem">5 packages · 57 public items</p>
+      <p class="tiny dim" style="margin-top:0.8rem">6 packages · 160 public items</p>
     </header>
 
     <div class="api-filter">
@@ -471,13 +576,555 @@
 <p>Implements <code>Show</code>.</p>
 </div>
 </section>
+<section class="band" id="slice-top">
+<div class="band-head"><h2>slice</h2><span class="route">moonbitstack/moonvar/slice</span></div>
+<p>Zero-copy mutable byte slices, 128/256-bit multi-word integers, bounded binary cursors/writers, and 64-bit segmented byte sources.</p>
+<h4 class="group">Traits</h4>
+<div class="entry" id="slice-ByteSource">
+<h3><span class="kind">trait</span>ByteSource</h3>
+<p>Random-access, positional byte source backed by 64-bit offsets. Streaming readers (<code>mooncsv</code>, container demuxers, protocol parsers) read chunks directly into caller-owned <code>MutByteSlice</code> windows without forcing whole-payload copies.</p>
+<pre class="sig">pub(open) trait ByteSource {</pre>
+<ul class="variants"><li>fn length(Self) -&gt; Int64</li><li>fn read_at(Self, Int64, MutByteSlice) -&gt; Int32 raise Refused</li></ul>
+</div>
+<h4 class="group">Types</h4>
+<div class="entry" id="slice-BytesSource">
+<h3><span class="kind ty">struct</span>BytesSource</h3>
+<p>Single contiguous byte buffer implementing <code>ByteSource</code>.</p>
+<pre class="sig">pub struct BytesSource {</pre>
+<ul class="variants"><li>// private fields</li></ul>
+<p>Implements <code>ByteSource</code>.</p>
+</div>
+<div class="entry" id="slice-Cursor">
+<h3><span class="kind ty">struct</span>Cursor</h3>
+<p>Forward bounded reader over an immutable <code>BytesView</code>. Failed reads raise <code>Refused</code> before advancing the cursor so callers can inspect or retry safely.</p>
+<pre class="sig">pub struct Cursor {</pre>
+<ul class="variants"><li>// private fields</li></ul>
+</div>
+<div class="entry" id="slice-MutByteSlice">
+<h3><span class="kind ty">struct</span>MutByteSlice</h3>
+<p>Zero-copy mutable view over a contiguous <code>FixedArray[Byte]</code> window.</p>
+<pre class="sig">pub struct MutByteSlice {</pre>
+<ul class="variants"><li>// private fields</li></ul>
+</div>
+<div class="entry" id="slice-Order">
+<h3><span class="kind">using</span>Order</h3>
+
+<pre class="sig">pub using @fixed {type Order}</pre>
+</div>
+<div class="entry" id="slice-SegmentedSource">
+<h3><span class="kind ty">struct</span>SegmentedSource</h3>
+<p>Discontiguous sequence of byte views presented as one virtual 64-bit <code>ByteSource</code>. Uses binary search over cumulative 64-bit end offsets so cross-segment reads run in <code>O(log segments + copied_bytes)</code> without flattening the segments first.</p>
+<pre class="sig">pub struct SegmentedSource {</pre>
+<ul class="variants"><li>// private fields</li></ul>
+<p>Implements <code>ByteSource</code>.</p>
+</div>
+<div class="entry" id="slice-SliceWriter">
+<h3><span class="kind ty">struct</span>SliceWriter</h3>
+<p>Forward bounded writer into a caller-owned <code>MutByteSlice</code>.</p>
+<pre class="sig">pub struct SliceWriter {</pre>
+<ul class="variants"><li>// private fields</li></ul>
+</div>
+<div class="entry" id="slice-Words128">
+<h3><span class="kind ty">struct</span>Words128</h3>
+<p>Two 64-bit words holding an unsigned 128-bit integer (<code>hi</code> most significant).</p>
+<pre class="sig">pub(all) struct Words128 {</pre>
+<ul class="variants"><li>hi : UInt64</li><li>lo : UInt64</li></ul>
+<p>Implements <code>Show</code>.</p>
+</div>
+<div class="entry" id="slice-Words256">
+<h3><span class="kind ty">struct</span>Words256</h3>
+<p>Four 64-bit words holding an unsigned 256-bit integer (<code>w3</code> most significant).</p>
+<pre class="sig">pub(all) struct Words256 {</pre>
+<ul class="variants"><li>w3 : UInt64</li><li>w2 : UInt64</li><li>w1 : UInt64</li><li>w0 : UInt64</li></ul>
+<p>Implements <code>Show</code>.</p>
+</div>
+<h4 class="group">Constructors</h4>
+<div class="entry" id="slice-BytesSource-of">
+<h3><span class="kind">method</span>BytesSource::of</h3>
+<p>Wrap immutable bytes as a positional <code>ByteSource</code>.</p>
+<pre class="sig">pub fn BytesSource::of(BytesView) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Cursor-of">
+<h3><span class="kind">method</span>Cursor::of</h3>
+<p>Create a <code>Cursor</code> positioned at byte 0 of <code>data</code>.</p>
+<pre class="sig">pub fn Cursor::of(BytesView) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-alloc">
+<h3><span class="kind">method</span>MutByteSlice::alloc</h3>
+<p>Allocate a new mutable slice of <code>len</code> bytes initialized to <code>fill</code>.</p>
+<pre class="sig">pub fn MutByteSlice::alloc(Int32, fill? : Byte) -&gt; Self raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-from_bytes">
+<h3><span class="kind">method</span>MutByteSlice::from_bytes</h3>
+<p>Copy immutable bytes into a fresh mutable slice.</p>
+<pre class="sig">pub fn MutByteSlice::from_bytes(BytesView) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-of">
+<h3><span class="kind">method</span>MutByteSlice::of</h3>
+<p>Wrap an entire <code>FixedArray[Byte]</code> as a <code>MutByteSlice</code> without copying.</p>
+<pre class="sig">pub fn MutByteSlice::of(FixedArray[Byte]) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-SegmentedSource-of">
+<h3><span class="kind">method</span>SegmentedSource::of</h3>
+<p>Construct a <code>SegmentedSource</code> over ordered byte chunks.</p>
+<pre class="sig">pub fn SegmentedSource::of(Array[BytesView]) -&gt; Self raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-of">
+<h3><span class="kind">method</span>SliceWriter::of</h3>
+<p>Create a <code>SliceWriter</code> positioned at byte 0 of <code>slice</code>.</p>
+<pre class="sig">pub fn SliceWriter::of(MutByteSlice) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Words128-from_u64">
+<h3><span class="kind">method</span>Words128::from_u64</h3>
+<p>Lift an unsigned 64-bit integer into <code>Words128</code>.</p>
+<pre class="sig">pub fn Words128::from_u64(UInt64) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Words128-zero">
+<h3><span class="kind">method</span>Words128::zero</h3>
+<p>Construct a zero <code>Words128</code>.</p>
+<pre class="sig">pub fn Words128::zero() -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Words256-zero">
+<h3><span class="kind">method</span>Words256::zero</h3>
+<p>Construct a zero <code>Words256</code>.</p>
+<pre class="sig">pub fn Words256::zero() -&gt; Self</pre>
+</div>
+<h4 class="group">Encoding</h4>
+<div class="entry" id="slice-Words128-encode">
+<h3><span class="kind">method</span>Words128::encode</h3>
+<p>Encode a 128-bit integer into 16 bytes in <code>order</code>.</p>
+<pre class="sig">pub fn Words128::encode(Self, order? : @fixed.Order) -&gt; Bytes</pre>
+</div>
+<div class="entry" id="slice-Words256-encode">
+<h3><span class="kind">method</span>Words256::encode</h3>
+<p>Encode a 256-bit integer into 32 bytes in <code>order</code>.</p>
+<pre class="sig">pub fn Words256::encode(Self, order? : @fixed.Order) -&gt; Bytes</pre>
+</div>
+<h4 class="group">Decoding</h4>
+<div class="entry" id="slice-Words128-decode">
+<h3><span class="kind">method</span>Words128::decode</h3>
+<p>Decode 16 bytes from <code>data</code> at <code>at</code> into a <code>Words128</code>.</p>
+<pre class="sig">pub fn Words128::decode(BytesView, at? : Int32, order? : @fixed.Order) -&gt; Self raise Refused</pre>
+</div>
+<div class="entry" id="slice-Words256-decode">
+<h3><span class="kind">method</span>Words256::decode</h3>
+<p>Decode 32 bytes from <code>data</code> at <code>at</code> into a <code>Words256</code>.</p>
+<pre class="sig">pub fn Words256::decode(BytesView, at? : Int32, order? : @fixed.Order) -&gt; Self raise Refused</pre>
+</div>
+<h4 class="group">Readers</h4>
+<div class="entry" id="slice-Cursor-is_empty">
+<h3><span class="kind">method</span>Cursor::is_empty</h3>
+<p>Whether all bytes have been read.</p>
+<pre class="sig">pub fn Cursor::is_empty(Self) -&gt; Bool</pre>
+</div>
+<div class="entry" id="slice-Cursor-pos">
+<h3><span class="kind">method</span>Cursor::pos</h3>
+<p>Current byte offset of the cursor.</p>
+<pre class="sig">pub fn Cursor::pos(Self) -&gt; Int32</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_bytes">
+<h3><span class="kind">method</span>Cursor::read_bytes</h3>
+<p>Slice the next <code>n</code> bytes without copying and advance the cursor.</p>
+<pre class="sig">pub fn Cursor::read_bytes(Self, Int32) -&gt; BytesView raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_f32">
+<h3><span class="kind">method</span>Cursor::read_f32</h3>
+<p>Read an IEEE 754 32-bit float.</p>
+<pre class="sig">pub fn Cursor::read_f32(Self, order? : @fixed.Order) -&gt; Float raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_f64">
+<h3><span class="kind">method</span>Cursor::read_f64</h3>
+<p>Read an IEEE 754 64-bit double.</p>
+<pre class="sig">pub fn Cursor::read_f64(Self, order? : @fixed.Order) -&gt; Double raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_i16">
+<h3><span class="kind">method</span>Cursor::read_i16</h3>
+<p>Read a signed 16-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_i16(Self, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_i32">
+<h3><span class="kind">method</span>Cursor::read_i32</h3>
+<p>Read a signed 32-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_i32(Self, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_i64">
+<h3><span class="kind">method</span>Cursor::read_i64</h3>
+<p>Read a signed 64-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_i64(Self, order? : @fixed.Order) -&gt; Int64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_i8">
+<h3><span class="kind">method</span>Cursor::read_i8</h3>
+<p>Read a signed 8-bit integer as <code>Int</code>.</p>
+<pre class="sig">pub fn Cursor::read_i8(Self) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_u128">
+<h3><span class="kind">method</span>Cursor::read_u128</h3>
+<p>Read a 128-bit integer (<code>Words128</code>).</p>
+<pre class="sig">pub fn Cursor::read_u128(Self, order? : @fixed.Order) -&gt; Words128 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_u16">
+<h3><span class="kind">method</span>Cursor::read_u16</h3>
+<p>Read an unsigned 16-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_u16(Self, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_u24">
+<h3><span class="kind">method</span>Cursor::read_u24</h3>
+<p>Read an unsigned 24-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_u24(Self, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_u256">
+<h3><span class="kind">method</span>Cursor::read_u256</h3>
+<p>Read a 256-bit integer (<code>Words256</code>).</p>
+<pre class="sig">pub fn Cursor::read_u256(Self, order? : @fixed.Order) -&gt; Words256 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_u32">
+<h3><span class="kind">method</span>Cursor::read_u32</h3>
+<p>Read an unsigned 32-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_u32(Self, order? : @fixed.Order) -&gt; UInt32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_u64">
+<h3><span class="kind">method</span>Cursor::read_u64</h3>
+<p>Read an unsigned 64-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_u64(Self, order? : @fixed.Order) -&gt; UInt64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-read_u8">
+<h3><span class="kind">method</span>Cursor::read_u8</h3>
+<p>Read an unsigned 8-bit integer.</p>
+<pre class="sig">pub fn Cursor::read_u8(Self) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-remaining">
+<h3><span class="kind">method</span>Cursor::remaining</h3>
+<p>Number of unread bytes remaining.</p>
+<pre class="sig">pub fn Cursor::remaining(Self) -&gt; Int32</pre>
+</div>
+<div class="entry" id="slice-Cursor-rest">
+<h3><span class="kind">method</span>Cursor::rest</h3>
+<p>Return the remaining unread view without advancing the cursor.</p>
+<pre class="sig">pub fn Cursor::rest(Self) -&gt; BytesView</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get">
+<h3><span class="kind">method</span>MutByteSlice::get</h3>
+<p>Read a single byte at <code>index</code> with bounds checking.</p>
+<pre class="sig">pub fn MutByteSlice::get(Self, Int32) -&gt; Byte raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_f32">
+<h3><span class="kind">method</span>MutByteSlice::get_f32</h3>
+<p>Read an IEEE 754 32-bit float at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_f32(Self, Int32, order? : @fixed.Order) -&gt; Float raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_f64">
+<h3><span class="kind">method</span>MutByteSlice::get_f64</h3>
+<p>Read an IEEE 754 64-bit double at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_f64(Self, Int32, order? : @fixed.Order) -&gt; Double raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_i16">
+<h3><span class="kind">method</span>MutByteSlice::get_i16</h3>
+<p>Read a signed 16-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_i16(Self, Int32, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_i32">
+<h3><span class="kind">method</span>MutByteSlice::get_i32</h3>
+<p>Read a signed 32-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_i32(Self, Int32, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_i64">
+<h3><span class="kind">method</span>MutByteSlice::get_i64</h3>
+<p>Read a signed 64-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_i64(Self, Int32, order? : @fixed.Order) -&gt; Int64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_i8">
+<h3><span class="kind">method</span>MutByteSlice::get_i8</h3>
+<p>Read a signed 8-bit integer at <code>at</code> as <code>Int</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_i8(Self, Int32) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_u128">
+<h3><span class="kind">method</span>MutByteSlice::get_u128</h3>
+<p>Read a 128-bit integer (<code>Words128</code>) at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_u128(Self, Int32, order? : @fixed.Order) -&gt; Words128 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_u16">
+<h3><span class="kind">method</span>MutByteSlice::get_u16</h3>
+<p>Read an unsigned 16-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_u16(Self, Int32, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_u24">
+<h3><span class="kind">method</span>MutByteSlice::get_u24</h3>
+<p>Read an unsigned 24-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_u24(Self, Int32, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_u256">
+<h3><span class="kind">method</span>MutByteSlice::get_u256</h3>
+<p>Read a 256-bit integer (<code>Words256</code>) at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_u256(Self, Int32, order? : @fixed.Order) -&gt; Words256 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_u32">
+<h3><span class="kind">method</span>MutByteSlice::get_u32</h3>
+<p>Read an unsigned 32-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_u32(Self, Int32, order? : @fixed.Order) -&gt; UInt32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_u64">
+<h3><span class="kind">method</span>MutByteSlice::get_u64</h3>
+<p>Read an unsigned 64-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_u64(Self, Int32, order? : @fixed.Order) -&gt; UInt64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-get_u8">
+<h3><span class="kind">method</span>MutByteSlice::get_u8</h3>
+<p>Read an unsigned 8-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::get_u8(Self, Int32) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-is_empty">
+<h3><span class="kind">method</span>MutByteSlice::is_empty</h3>
+<p>Whether the slice has zero bytes.</p>
+<pre class="sig">pub fn MutByteSlice::is_empty(Self) -&gt; Bool</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-length">
+<h3><span class="kind">method</span>MutByteSlice::length</h3>
+<p>Length of the mutable slice in bytes.</p>
+<pre class="sig">pub fn MutByteSlice::length(Self) -&gt; Int32</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-pos">
+<h3><span class="kind">method</span>SliceWriter::pos</h3>
+<p>Current write offset in bytes.</p>
+<pre class="sig">pub fn SliceWriter::pos(Self) -&gt; Int32</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-remaining">
+<h3><span class="kind">method</span>SliceWriter::remaining</h3>
+<p>Writable capacity remaining in bytes.</p>
+<pre class="sig">pub fn SliceWriter::remaining(Self) -&gt; Int32</pre>
+</div>
+<div class="entry" id="slice-read_bytes_at">
+<h3><span class="kind">fn</span>read_bytes_at</h3>
+<p>Copy <code>len</code> bytes from <code>src</code> starting at <code>offset</code> into an immutable <code>Bytes</code>.</p>
+<pre class="sig">pub fn read_bytes_at(&amp;ByteSource, Int64, Int32) -&gt; Bytes raise Refused</pre>
+</div>
+<div class="entry" id="slice-read_exact_at">
+<h3><span class="kind">fn</span>read_exact_at</h3>
+<p>Read up to <code>dst.length()</code> bytes into <code>dst</code> starting at <code>offset</code>, raising <code>Truncated</code> only when fewer bytes exist before EOF than <code>dst.length()</code>.</p>
+<pre class="sig">pub fn read_exact_at(&amp;ByteSource, Int64, MutByteSlice) -&gt; Unit raise Refused</pre>
+</div>
+<h4 class="group">Writers</h4>
+<div class="entry" id="slice-MutByteSlice-copy_from">
+<h3><span class="kind">method</span>MutByteSlice::copy_from</h3>
+<p>Copy <code>src</code> bytes into <code>self</code> starting at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::copy_from(Self, BytesView, at? : Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-copy_from_slice">
+<h3><span class="kind">method</span>MutByteSlice::copy_from_slice</h3>
+<p>Overlap-safe copy (memmove semantics) from <code>src</code> into <code>self</code> starting at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::copy_from_slice(Self, Self, at? : Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-fill">
+<h3><span class="kind">method</span>MutByteSlice::fill</h3>
+<p>Fill every byte in the slice with <code>val</code>.</p>
+<pre class="sig">pub fn MutByteSlice::fill(Self, Byte) -&gt; Unit</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_f32">
+<h3><span class="kind">method</span>MutByteSlice::put_f32</h3>
+<p>Write an IEEE 754 32-bit float at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_f32(Self, Int32, Float, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_f64">
+<h3><span class="kind">method</span>MutByteSlice::put_f64</h3>
+<p>Write an IEEE 754 64-bit double at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_f64(Self, Int32, Double, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_i16">
+<h3><span class="kind">method</span>MutByteSlice::put_i16</h3>
+<p>Write a signed 16-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_i16(Self, Int32, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_i32">
+<h3><span class="kind">method</span>MutByteSlice::put_i32</h3>
+<p>Write a signed 32-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_i32(Self, Int32, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_i64">
+<h3><span class="kind">method</span>MutByteSlice::put_i64</h3>
+<p>Write a signed 64-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_i64(Self, Int32, Int64, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_i8">
+<h3><span class="kind">method</span>MutByteSlice::put_i8</h3>
+<p>Write a signed 8-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_i8(Self, Int32, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_u128">
+<h3><span class="kind">method</span>MutByteSlice::put_u128</h3>
+<p>Write a 128-bit integer (<code>Words128</code>) at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_u128(Self, Int32, Words128, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_u16">
+<h3><span class="kind">method</span>MutByteSlice::put_u16</h3>
+<p>Write an unsigned 16-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_u16(Self, Int32, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_u24">
+<h3><span class="kind">method</span>MutByteSlice::put_u24</h3>
+<p>Write an unsigned 24-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_u24(Self, Int32, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_u256">
+<h3><span class="kind">method</span>MutByteSlice::put_u256</h3>
+<p>Write a 256-bit integer (<code>Words256</code>) at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_u256(Self, Int32, Words256, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_u32">
+<h3><span class="kind">method</span>MutByteSlice::put_u32</h3>
+<p>Write an unsigned 32-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_u32(Self, Int32, UInt32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_u64">
+<h3><span class="kind">method</span>MutByteSlice::put_u64</h3>
+<p>Write an unsigned 64-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_u64(Self, Int32, UInt64, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-put_u8">
+<h3><span class="kind">method</span>MutByteSlice::put_u8</h3>
+<p>Write an unsigned 8-bit integer at <code>at</code>.</p>
+<pre class="sig">pub fn MutByteSlice::put_u8(Self, Int32, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-set">
+<h3><span class="kind">method</span>MutByteSlice::set</h3>
+<p>Write a single byte at <code>index</code> with bounds checking.</p>
+<pre class="sig">pub fn MutByteSlice::set(Self, Int32, Byte) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_bytes">
+<h3><span class="kind">method</span>SliceWriter::write_bytes</h3>
+<p>Write <code>src</code> bytes sequentially into the backing slice.</p>
+<pre class="sig">pub fn SliceWriter::write_bytes(Self, BytesView) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_f32">
+<h3><span class="kind">method</span>SliceWriter::write_f32</h3>
+<p>Write an IEEE 754 32-bit float.</p>
+<pre class="sig">pub fn SliceWriter::write_f32(Self, Float, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_f64">
+<h3><span class="kind">method</span>SliceWriter::write_f64</h3>
+<p>Write an IEEE 754 64-bit double.</p>
+<pre class="sig">pub fn SliceWriter::write_f64(Self, Double, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_i16">
+<h3><span class="kind">method</span>SliceWriter::write_i16</h3>
+<p>Write a signed 16-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_i16(Self, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_i32">
+<h3><span class="kind">method</span>SliceWriter::write_i32</h3>
+<p>Write a signed 32-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_i32(Self, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_i64">
+<h3><span class="kind">method</span>SliceWriter::write_i64</h3>
+<p>Write a signed 64-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_i64(Self, Int64, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_i8">
+<h3><span class="kind">method</span>SliceWriter::write_i8</h3>
+<p>Write a signed 8-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_i8(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_slice">
+<h3><span class="kind">method</span>SliceWriter::write_slice</h3>
+<p>Write <code>src</code> slice sequentially into the backing slice.</p>
+<pre class="sig">pub fn SliceWriter::write_slice(Self, MutByteSlice) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_u128">
+<h3><span class="kind">method</span>SliceWriter::write_u128</h3>
+<p>Write a 128-bit integer (<code>Words128</code>).</p>
+<pre class="sig">pub fn SliceWriter::write_u128(Self, Words128, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_u16">
+<h3><span class="kind">method</span>SliceWriter::write_u16</h3>
+<p>Write an unsigned 16-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_u16(Self, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_u24">
+<h3><span class="kind">method</span>SliceWriter::write_u24</h3>
+<p>Write an unsigned 24-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_u24(Self, Int32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_u256">
+<h3><span class="kind">method</span>SliceWriter::write_u256</h3>
+<p>Write a 256-bit integer (<code>Words256</code>).</p>
+<pre class="sig">pub fn SliceWriter::write_u256(Self, Words256, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_u32">
+<h3><span class="kind">method</span>SliceWriter::write_u32</h3>
+<p>Write an unsigned 32-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_u32(Self, UInt32, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_u64">
+<h3><span class="kind">method</span>SliceWriter::write_u64</h3>
+<p>Write an unsigned 64-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_u64(Self, UInt64, order? : @fixed.Order) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_u8">
+<h3><span class="kind">method</span>SliceWriter::write_u8</h3>
+<p>Write an unsigned 8-bit integer.</p>
+<pre class="sig">pub fn SliceWriter::write_u8(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-written">
+<h3><span class="kind">method</span>SliceWriter::written</h3>
+<p>Return the written prefix <code>[0, pos)</code> as a <code>MutByteSlice</code>.</p>
+<pre class="sig">pub fn SliceWriter::written(Self) -&gt; MutByteSlice</pre>
+</div>
+<div class="entry" id="slice-Words128-write">
+<h3><span class="kind">method</span>Words128::write</h3>
+<p>Append a 128-bit integer as 16 bytes into <code>buf</code>.</p>
+<pre class="sig">pub fn Words128::write(Self, @buffer.Buffer, order? : @fixed.Order) -&gt; Unit</pre>
+</div>
+<div class="entry" id="slice-Words256-write">
+<h3><span class="kind">method</span>Words256::write</h3>
+<p>Append a 256-bit integer as 32 bytes into <code>buf</code>.</p>
+<pre class="sig">pub fn Words256::write(Self, @buffer.Buffer, order? : @fixed.Order) -&gt; Unit</pre>
+</div>
+<h4 class="group">Operations</h4>
+<div class="entry" id="slice-Cursor-seek">
+<h3><span class="kind">method</span>Cursor::seek</h3>
+<p>Move the cursor to an absolute byte offset.</p>
+<pre class="sig">pub fn Cursor::seek(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-Cursor-skip">
+<h3><span class="kind">method</span>Cursor::skip</h3>
+<p>Advance the cursor by <code>n</code> bytes without allocating.</p>
+<pre class="sig">pub fn Cursor::skip(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-sub">
+<h3><span class="kind">method</span>MutByteSlice::sub</h3>
+<p>Return a zero-copy sub-slice covering <code>[start, end)</code>.</p>
+<pre class="sig">pub fn MutByteSlice::sub(Self, Int32, end? : Int32) -&gt; Self raise Refused</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-to_array">
+<h3><span class="kind">method</span>MutByteSlice::to_array</h3>
+<p>Copy the active slice window into a fresh <code>FixedArray[Byte]</code>.</p>
+<pre class="sig">pub fn MutByteSlice::to_array(Self) -&gt; FixedArray[Byte]</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-to_bytes">
+<h3><span class="kind">method</span>MutByteSlice::to_bytes</h3>
+<p>Copy the active slice window into an immutable <code>Bytes</code>.</p>
+<pre class="sig">pub fn MutByteSlice::to_bytes(Self) -&gt; Bytes</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-seek">
+<h3><span class="kind">method</span>SliceWriter::seek</h3>
+<p>Move the write position to <code>pos</code>.</p>
+<pre class="sig">pub fn SliceWriter::seek(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<h4 class="group">Errors</h4>
+<div class="entry" id="slice-Refused">
+<h3><span class="kind er">error</span>Refused</h3>
+<p>Why a byte slice, cursor, or byte source operation was refused.</p>
+<pre class="sig">pub(all) suberror Refused {</pre>
+<ul class="variants"><li>OutOfBounds(offset~ : Int32, need~ : Int32, avail~ : Int32)</li><li>NegativeLength(Int32)</li><li>LengthMismatch(expected~ : Int32, got~ : Int32)</li><li>InvalidRange(start~ : Int32, end~ : Int32, len~ : Int32)</li><li>Truncated(offset~ : Int64, need~ : Int32, avail~ : Int32)</li><li>Overflow(String)</li></ul>
+<p>Implements <code>Show</code>.</p>
+</div>
+</section>
   </div>
 </div>
 </main>
 
 <footer class="site">
   <div class="wrap foot">
-    <span>moonvar <!-- version -->0.2.0<!-- /version --> · Apache-2.0</span>
+    <span>moonvar <!-- version -->0.3.3<!-- /version --> · Apache-2.0</span>
     <nav aria-label="Elsewhere">
       <a href="https://github.com/moonbitstack/moonvar">GitHub</a>
       <a href="https://mooncakes.io/docs/moonbitstack/moonvar">mooncakes</a>

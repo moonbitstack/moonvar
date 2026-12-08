@@ -40,6 +40,15 @@ assert_eq(@lenenc.encode(1337UL), b"\xfc\x39\x05")
 // sign onto an unsigned value, DWARF and WebAssembly keep it in the last group.
 assert_eq(@leb128.encode(@leb128.zigzag(-2L)), b"\x03")
 assert_eq(@leb128.encode_signed(-2L), b"\x7e")
+
+// Zero-copy mutable slice writing, bounded cursor reading, and segmented streaming source.
+let s = @slice.MutByteSlice::alloc(4)
+let w = @slice.SliceWriter::of(s)
+w.write_u16(0x1234)
+w.write_u16(0xabcd, order=Little)
+let cur = @slice.Cursor::of(w.written().to_bytes()[:])
+assert_eq(cur.read_u16(), 0x1234)
+assert_eq(cur.read_u16(order=Little), 0xabcd)
 ```
 
 ## Packages
@@ -51,9 +60,9 @@ assert_eq(@leb128.encode_signed(-2L), b"\x7e")
 | `prefix` | A value in the low N bits, continuing when it does not fit — [RFC 7541 §5.1](https://www.rfc-editor.org/rfc/rfc7541#section-5.1) | HPACK, QPACK |
 | `leb128` | Seven bits an octet, least significant first; zigzag for protobuf's signed values, and the signed form DWARF and WebAssembly write | protobuf, DWARF, WebAssembly |
 | `lenenc` | One octet below 251, otherwise a marker and two, three or eight little-endian octets | MySQL, MariaDB |
+| `slice` | Zero-copy mutable byte slices, 128/256-bit multi-word integers, bounded binary cursors/writers, and 64-bit segmented byte sources | Binary parsers, streaming demuxers |
 
-Each package is separate and carries no dependency, so wanting protobuf's varint does
-not mean linking QUIC's.
+Each encoding package is separate, so wanting protobuf's varint does not mean linking QUIC's; `slice` builds on `fixed`.
 
 ## The same number, five ways
 

@@ -26,6 +26,7 @@ import {
 | `prefix` | a value in the low N bits of an octet, then continuation | HPACK, QPACK |
 | `leb128` | seven bits an octet; `zigzag` for protobuf's signed values, `encode_signed` for what DWARF and WebAssembly write | protobuf, DWARF, WebAssembly |
 | `lenenc` | one octet below 251, else a marker and 2, 3 or 8 octets | MySQL, MariaDB |
+| `slice` | mutable byte slices, `Words128`/`Words256`, `Cursor`/`SliceWriter`, `ByteSource`/`SegmentedSource` | parsers, streaming readers |
 
 ## A length-prefixed frame
 
@@ -107,3 +108,17 @@ nothing in the octets says which one applies.
   before its payload.
 - `prefix.encode` refuses a negative value: RFC 7541 §5.1 counts from zero, and the sign
   bits would land where the reader takes the field's flags.
+
+## Mutable slices and segmented streams
+
+```moonbit
+test "slice roundtrip" {
+  let buf = @slice.MutByteSlice::alloc(18)
+  let w = @slice.SliceWriter::of(buf)
+  w.write_u16(0x2026)
+  w.write_u128({ hi: 1UL, lo: 2UL }, order=Little)
+  let src = @slice.SegmentedSource::of([w.written().to_bytes()[:]])
+  let raw = @slice.read_bytes_at(src, 2L, 16)
+  assert_eq(@slice.Words128::decode(raw[:], order=Little), { hi: 1UL, lo: 2UL })
+}
+```

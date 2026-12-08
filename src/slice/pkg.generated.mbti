@@ -1,0 +1,164 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonvar/slice"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonvar/fixed",
+}
+
+// Values
+pub fn read_bytes_at(&ByteSource, Int64, Int32) -> Bytes raise Refused
+
+pub fn read_exact_at(&ByteSource, Int64, MutByteSlice) -> Unit raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  OutOfBounds(offset~ : Int32, need~ : Int32, avail~ : Int32)
+  NegativeLength(Int32)
+  LengthMismatch(expected~ : Int32, got~ : Int32)
+  InvalidRange(start~ : Int32, end~ : Int32, len~ : Int32)
+  Truncated(offset~ : Int64, need~ : Int32, avail~ : Int32)
+  Overflow(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+pub struct BytesSource {
+  // private fields
+}
+pub fn BytesSource::of(BytesView) -> Self
+pub impl ByteSource for BytesSource
+
+pub struct Cursor {
+  // private fields
+}
+pub fn Cursor::is_empty(Self) -> Bool
+pub fn Cursor::of(BytesView) -> Self
+pub fn Cursor::pos(Self) -> Int32
+pub fn Cursor::read_bytes(Self, Int32) -> BytesView raise Refused
+pub fn Cursor::read_f32(Self, order? : @fixed.Order) -> Float raise Refused
+pub fn Cursor::read_f64(Self, order? : @fixed.Order) -> Double raise Refused
+pub fn Cursor::read_i16(Self, order? : @fixed.Order) -> Int32 raise Refused
+pub fn Cursor::read_i32(Self, order? : @fixed.Order) -> Int32 raise Refused
+pub fn Cursor::read_i64(Self, order? : @fixed.Order) -> Int64 raise Refused
+pub fn Cursor::read_i8(Self) -> Int32 raise Refused
+pub fn Cursor::read_u128(Self, order? : @fixed.Order) -> Words128 raise Refused
+pub fn Cursor::read_u16(Self, order? : @fixed.Order) -> Int32 raise Refused
+pub fn Cursor::read_u24(Self, order? : @fixed.Order) -> Int32 raise Refused
+pub fn Cursor::read_u256(Self, order? : @fixed.Order) -> Words256 raise Refused
+pub fn Cursor::read_u32(Self, order? : @fixed.Order) -> UInt32 raise Refused
+pub fn Cursor::read_u64(Self, order? : @fixed.Order) -> UInt64 raise Refused
+pub fn Cursor::read_u8(Self) -> Int32 raise Refused
+pub fn Cursor::remaining(Self) -> Int32
+pub fn Cursor::rest(Self) -> BytesView
+pub fn Cursor::seek(Self, Int32) -> Unit raise Refused
+pub fn Cursor::skip(Self, Int32) -> Unit raise Refused
+
+pub struct MutByteSlice {
+  // private fields
+}
+pub fn MutByteSlice::alloc(Int32, fill? : Byte) -> Self raise Refused
+pub fn MutByteSlice::copy_from(Self, BytesView, at? : Int32) -> Unit raise Refused
+pub fn MutByteSlice::copy_from_slice(Self, Self, at? : Int32) -> Unit raise Refused
+pub fn MutByteSlice::fill(Self, Byte) -> Unit
+pub fn MutByteSlice::from_bytes(BytesView) -> Self
+pub fn MutByteSlice::get(Self, Int32) -> Byte raise Refused
+pub fn MutByteSlice::get_f32(Self, Int32, order? : @fixed.Order) -> Float raise Refused
+pub fn MutByteSlice::get_f64(Self, Int32, order? : @fixed.Order) -> Double raise Refused
+pub fn MutByteSlice::get_i16(Self, Int32, order? : @fixed.Order) -> Int32 raise Refused
+pub fn MutByteSlice::get_i32(Self, Int32, order? : @fixed.Order) -> Int32 raise Refused
+pub fn MutByteSlice::get_i64(Self, Int32, order? : @fixed.Order) -> Int64 raise Refused
+pub fn MutByteSlice::get_i8(Self, Int32) -> Int32 raise Refused
+pub fn MutByteSlice::get_u128(Self, Int32, order? : @fixed.Order) -> Words128 raise Refused
+pub fn MutByteSlice::get_u16(Self, Int32, order? : @fixed.Order) -> Int32 raise Refused
+pub fn MutByteSlice::get_u24(Self, Int32, order? : @fixed.Order) -> Int32 raise Refused
+pub fn MutByteSlice::get_u256(Self, Int32, order? : @fixed.Order) -> Words256 raise Refused
+pub fn MutByteSlice::get_u32(Self, Int32, order? : @fixed.Order) -> UInt32 raise Refused
+pub fn MutByteSlice::get_u64(Self, Int32, order? : @fixed.Order) -> UInt64 raise Refused
+pub fn MutByteSlice::get_u8(Self, Int32) -> Int32 raise Refused
+pub fn MutByteSlice::is_empty(Self) -> Bool
+pub fn MutByteSlice::length(Self) -> Int32
+pub fn MutByteSlice::of(FixedArray[Byte]) -> Self
+pub fn MutByteSlice::put_f32(Self, Int32, Float, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_f64(Self, Int32, Double, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_i16(Self, Int32, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_i32(Self, Int32, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_i64(Self, Int32, Int64, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_i8(Self, Int32, Int32) -> Unit raise Refused
+pub fn MutByteSlice::put_u128(Self, Int32, Words128, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_u16(Self, Int32, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_u24(Self, Int32, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_u256(Self, Int32, Words256, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_u32(Self, Int32, UInt32, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_u64(Self, Int32, UInt64, order? : @fixed.Order) -> Unit raise Refused
+pub fn MutByteSlice::put_u8(Self, Int32, Int32) -> Unit raise Refused
+pub fn MutByteSlice::set(Self, Int32, Byte) -> Unit raise Refused
+pub fn MutByteSlice::sub(Self, Int32, end? : Int32) -> Self raise Refused
+pub fn MutByteSlice::to_array(Self) -> FixedArray[Byte]
+pub fn MutByteSlice::to_bytes(Self) -> Bytes
+
+pub struct SegmentedSource {
+  // private fields
+}
+pub fn SegmentedSource::of(Array[BytesView]) -> Self raise Refused
+pub impl ByteSource for SegmentedSource
+
+pub struct SliceWriter {
+  // private fields
+}
+pub fn SliceWriter::of(MutByteSlice) -> Self
+pub fn SliceWriter::pos(Self) -> Int32
+pub fn SliceWriter::remaining(Self) -> Int32
+pub fn SliceWriter::seek(Self, Int32) -> Unit raise Refused
+pub fn SliceWriter::write_bytes(Self, BytesView) -> Unit raise Refused
+pub fn SliceWriter::write_f32(Self, Float, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_f64(Self, Double, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_i16(Self, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_i32(Self, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_i64(Self, Int64, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_i8(Self, Int32) -> Unit raise Refused
+pub fn SliceWriter::write_slice(Self, MutByteSlice) -> Unit raise Refused
+pub fn SliceWriter::write_u128(Self, Words128, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_u16(Self, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_u24(Self, Int32, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_u256(Self, Words256, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_u32(Self, UInt32, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_u64(Self, UInt64, order? : @fixed.Order) -> Unit raise Refused
+pub fn SliceWriter::write_u8(Self, Int32) -> Unit raise Refused
+pub fn SliceWriter::written(Self) -> MutByteSlice
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Words128 {
+  hi : UInt64
+  lo : UInt64
+}
+pub fn Words128::decode(BytesView, at? : Int32, order? : @fixed.Order) -> Self raise Refused
+pub fn Words128::encode(Self, order? : @fixed.Order) -> Bytes
+pub fn Words128::from_u64(UInt64) -> Self
+pub fn Words128::write(Self, @buffer.Buffer, order? : @fixed.Order) -> Unit
+pub fn Words128::zero() -> Self
+pub impl Show for Words128
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Words256 {
+  w3 : UInt64
+  w2 : UInt64
+  w1 : UInt64
+  w0 : UInt64
+}
+pub fn Words256::decode(BytesView, at? : Int32, order? : @fixed.Order) -> Self raise Refused
+pub fn Words256::encode(Self, order? : @fixed.Order) -> Bytes
+pub fn Words256::write(Self, @buffer.Buffer, order? : @fixed.Order) -> Unit
+pub fn Words256::zero() -> Self
+pub impl Show for Words256
+
+// Type aliases
+pub using @fixed {type Order}
+
+// Traits
+pub(open) trait ByteSource {
+  fn length(Self) -> Int64
+  fn read_at(Self, Int64, MutByteSlice) -> Int32 raise Refused
+}

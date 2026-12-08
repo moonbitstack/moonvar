@@ -1,6 +1,6 @@
 name = "moonbitstack/moonvar"
 
-version = "0.3.2"
+version = "0.3.3"
 
 readme = "README.md"
 
@@ -48,9 +48,13 @@ keywords = [
   "network-byte-order",
   "fixed-width",
   "binary",
+  "byte-slice",
+  "byte-source",
+  "cursor",
+  "zero-copy",
   "moonbit",
 ]
 
-description = "Fixed-width and variable-length integer encodings for MoonBit."
+description = "Fixed-width, variable-length integer encodings and zero-copy byte slices for MoonBit."
 
 source = "src"

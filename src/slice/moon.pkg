@@ -1,0 +1,9 @@
+// Mutable byte slices, 128/256-bit multi-word integers, bounded binary cursors,
+// and segmented streaming byte sources without intermediate copies.
+// Implements network and little-endian byte orders:
+// https://www.rfc-editor.org/rfc/rfc1700
+
+import {
+  "moonbitstack/moonvar/fixed",
+  "moonbitlang/core/buffer",
+}

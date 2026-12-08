@@ -48,10 +48,16 @@ PACKAGES = [
         "MySQL's length-encoded integer: one octet below 251, otherwise a marker and "
         "little-endian octets.",
     ),
+    (
+        "slice",
+        "slice",
+        "Zero-copy mutable byte slices, 128/256-bit multi-word integers, bounded binary "
+        "cursors/writers, and 64-bit segmented byte sources.",
+    ),
 ]
 
 DECL = re.compile(
-    r"^pub(?:\((?:all|open)\))?\s+(fn|let|struct|enum|suberror|trait|type)\s+"
+    r"^pub(?:\((?:all|open)\))?\s+(fn|let|struct|enum|suberror|trait|type|using)\s+"
     r"([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)"
 )
 TRAIT_METHODS = re.compile(
@@ -59,33 +65,51 @@ TRAIT_METHODS = re.compile(
 )
 
 GROUP_ORDER = [
+    "Traits",
     "Types",
     "Values",
+    "Constructors",
     "Encoding",
     "Decoding",
     "Readers",
     "Writers",
     "Measuring",
     "Signed",
+    "Operations",
     "Errors",
 ]
 
 
 def group_of(item):
-    if item["kind"] in ("enum", "struct", "suberror"):
+    if item["kind"] == "trait":
+        return "Traits"
+    if item["kind"] in ("enum", "struct", "suberror", "using"):
         return "Types" if item["kind"] != "suberror" else "Errors"
     if item["kind"] == "let":
         return "Values"
     name = item["name"]
-    if name.startswith("read"):
+    short = name.rsplit("::", 1)[-1]
+    if "::" in name:
+        if short in ("of", "alloc", "from_bytes", "zero", "from_u64"):
+            return "Constructors"
+        if short.startswith("read") or short.startswith("get") or short in ("pos", "remaining", "is_empty", "rest", "length"):
+            return "Readers"
+        if short.startswith("write") or short.startswith("put") or short in ("fill", "set", "copy_from", "copy_from_slice", "written"):
+            return "Writers"
+        if short == "encode":
+            return "Encoding"
+        if short == "decode":
+            return "Decoding"
+        return "Operations"
+    if short.startswith("read"):
         return "Readers"
-    if name.startswith("write") or name == "encode":
-        return "Encoding" if name == "encode" else "Writers"
-    if name.startswith("decode") or name == "flagged":
+    if short.startswith("write") or short == "encode":
+        return "Encoding" if short == "encode" else "Writers"
+    if short.startswith("decode") or short == "flagged":
         return "Decoding"
-    if name == "size":
+    if short == "size":
         return "Measuring"
-    if name in ("zigzag", "unzigzag"):
+    if short in ("zigzag", "unzigzag"):
         return "Signed"
     return "Values"
 
@@ -146,7 +170,7 @@ def items_of(folder):
             else:
                 block["variants"].append(line.strip())
             continue
-        m = re.match(r"pub(?:\((?:all|open)\))?\s+(enum|struct|suberror)\s+(\w+)", line)
+        m = re.match(r"pub(?:\((?:all|open)\))?\s+(enum|struct|suberror|trait)\s+(\w+)", line)
         if m:
             block = {
                 "kind": m.group(1),
@@ -157,6 +181,10 @@ def items_of(folder):
             if not line.rstrip().endswith("{"):
                 items.append(block)
                 block = None
+            continue
+        m = re.match(r"pub\s+using\s+(@?[\w./]+)\s+\{type\s+(\w+)\}", line)
+        if m:
+            items.append({"kind": "using", "name": m.group(2), "sig": line})
             continue
         m = re.match(r"pub fn (\w+)::(\w+)", line)
         if m:
@@ -209,6 +237,11 @@ def every_entry_listed(folder, page_body):
         impl = re.match(r"^pub\s+impl\s+\w+(?:\[[^\]]*\])?\s+for\s+(\w+)", line)
         if impl:
             if f'id="{folder}-{impl.group(1)}"' not in page_body:
+                missing.append(line)
+            continue
+        if line.startswith("pub using "):
+            u = re.match(r"^pub\s+using\s+@?[\w./]+\s+\{type\s+(\w+)\}", line)
+            if not u or f'id="{folder}-{u.group(1)}"' not in page_body:
                 missing.append(line)
             continue
         decl = re.match(
@@ -327,14 +360,15 @@ def render():
 
     page = (ROOT / "docs" / "api.template.html").read_text(encoding="utf-8")
     count = f"{len(PACKAGES)} packages · {total} public items"
-    page = (
+    numbers = {"items": str(total), "version": version()}
+    page = fill_numbers(
         page.replace("<!-- nav -->", "\n".join(nav))
         .replace("<!-- body -->", "\n".join(body))
-        .replace("<!-- count -->", count)
+        .replace("<!-- count -->", count),
+        numbers,
     )
     (ROOT / "docs" / "api.html").write_text(page, encoding="utf-8", newline="\n")
 
-    numbers = {"items": str(total), "version": version()}
     for name in ("index.html", "guide.html", "bits.html"):
         path = ROOT / "docs" / name
         text = path.read_text(encoding="utf-8")
