@@ -1,0 +1,4 @@
+import {
+  "moonbitstack/moonvar/fixed",
+  "moonbitstack/moonvar/slice",
+}

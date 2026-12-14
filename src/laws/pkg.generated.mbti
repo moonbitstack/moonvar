@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonvar/laws"
+
+// Values
+pub fn law_align_positive(Int32) -> Bool
+
+pub fn law_layout_size_positive(Int32) -> Bool
+
+pub fn law_pod_elem_offset_bounds(Int32, Int32, Int32, Int32) -> Bool
+
+pub fn law_pod_index_in_range(Int32, Int32) -> Bool
+
+pub fn law_slice_subrange_ordered(Int32, Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonvar/pod"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonvar/slice",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct PodLayout {
+  elem_size : Int32
+  align : Int32
+}
+pub fn PodLayout::new(Int32, align? : Int32) -> Self
+pub fn PodLayout::validate(Self, Int32) -> Int32 raise @slice.Refused
+
+pub struct PodMutView {
+  slice : @slice.MutByteSlice
+  layout : PodLayout
+  count : Int32
+}
+pub fn PodMutView::as_view(Self) -> PodView raise @slice.Refused
+pub fn PodMutView::cast(@slice.MutByteSlice, Int32, align? : Int32) -> Self raise @slice.Refused
+pub fn PodMutView::length(Self) -> Int32
+pub fn PodMutView::set_f32_le(Self, Int32, Float, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_f64_le(Self, Int32, Double, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_i32_le(Self, Int32, Int32, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u16_le(Self, Int32, Int32, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u32_le(Self, Int32, UInt32, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u64_le(Self, Int32, UInt64, field_off? : Int32) -> Unit raise @slice.Refused
+
+pub struct PodView {
+  bytes : BytesView
+  layout : PodLayout
+  count : Int32
+}
+pub fn PodView::cast(BytesView, Int32, align? : Int32) -> Self raise @slice.Refused
+pub fn PodView::elem_slice(Self, Int32) -> BytesView raise @slice.Refused
+pub fn PodView::get_f32_le(Self, Int32, field_off? : Int32) -> Float raise @slice.Refused
+pub fn PodView::get_f64_le(Self, Int32, field_off? : Int32) -> Double raise @slice.Refused
+pub fn PodView::get_i32_le(Self, Int32, field_off? : Int32) -> Int32 raise @slice.Refused
+pub fn PodView::get_u16_le(Self, Int32, field_off? : Int32) -> Int32 raise @slice.Refused
+pub fn PodView::get_u32_le(Self, Int32, field_off? : Int32) -> UInt32 raise @slice.Refused
+pub fn PodView::get_u64_le(Self, Int32, field_off? : Int32) -> UInt64 raise @slice.Refused
+pub fn PodView::length(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Vec3F32 {
+  x : Float
+  y : Float
+  z : Float
+}
+pub fn Vec3F32::decode_le(PodView, Int32) -> Self raise @slice.Refused
+pub impl Pod for Vec3F32
+
+// Type aliases
+
+// Traits
+pub(open) trait Pod {
+  fn byte_size(Self) -> Int32
+  fn encode_le(Self, @slice.MutByteSlice, Int32) -> Unit raise @slice.Refused
+}
