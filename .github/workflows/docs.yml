@@ -21,11 +21,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-26.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,7 +42,6 @@ jobs:
           moon build --target js --release src/examples/web
           cp _build/js/release/build/examples/web/web.js docs/assets/moonvar.js
 
-
       - name: configure pages
         uses: actions/configure-pages@v6
         with:
@@ -56,6 +52,13 @@ jobs:
         with:
           path: docs
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: deploy
         id: deployment
         uses: actions/deploy-pages@v5
