@@ -94,3 +94,20 @@ jobs:
       - name: interfaces are up to date
         run: |
           moon info --target all && git diff --exit-code
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: formal invariants and reference vectors
+        run: |
+          python3 -m venv .venv-z3
+          .venv-z3/bin/pip install -q z3-solver -r scripts/vectors-requirements.txt
+          .venv-z3/bin/python scripts/verify_formal.py
+          .venv-z3/bin/python scripts/gen_vectors.py check
+          rm -rf .venv-z3

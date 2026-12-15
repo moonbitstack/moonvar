@@ -146,6 +146,10 @@ moon run src/examples/frame
 moon run src/examples/pod
 ```
 
+## Conformance
+
+`scripts/verify_formal.py` proves 6 Z3 SMT invariants (`MutByteSlice` bounds safety and forward/backward `memmove` non-aliasing, `Words128` BE/LE bijections, `SegmentedSource` interval uniqueness), and `scripts/gen_vectors.py check` verifies IEEE-754/endian reference vectors in the `conformance` CI job.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
