@@ -61,6 +61,7 @@ assert_eq(cur.read_u16(order=Little), 0xabcd)
 | `leb128` | Seven bits an octet, least significant first; zigzag for protobuf's signed values, and the signed form DWARF and WebAssembly write | protobuf, DWARF, WebAssembly |
 | `lenenc` | One octet below 251, otherwise a marker and two, three or eight little-endian octets | MySQL, MariaDB |
 | `slice` | Zero-copy mutable byte slices, 128/256-bit multi-word integers, bounded binary cursors/writers, and 64-bit segmented byte sources | Binary parsers, streaming demuxers |
+| `pod` | Validated `PodLayout`, zero-copy `PodView` / `PodMutView` over byte buffers, and `Pod` records such as `Vec3F32` | Vertex buffers, binary tables, IPC |
 
 Each encoding package is separate, so wanting protobuf's varint does not mean linking QUIC's; `slice` builds on `fixed`.
 
@@ -93,6 +94,30 @@ it with width.
   number and `fixed.decode` reads a run as one — the pair for a length the format does not
   put a width in front of.
 
+## Typed POD views
+
+`moonvar/pod` validates element stride and alignment with `PodLayout`, casts raw
+buffers into `PodView` or `PodMutView`, and reads or writes `Pod` records such
+as `Vec3F32` without extra allocations.
+
+```moonbit
+test "pod view and mut view" {
+  let buf = FixedArray::make(24, b'\x00')
+  let mut_slice = @slice.MutByteSlice::of(buf)
+  let v0 : @pod.Vec3F32 = { x: 1.5, y: -2.0, z: 3.25 }
+  let v1 : @pod.Vec3F32 = { x: 4.0, y: 5.5, z: -6.5 }
+  (v0 as &@pod.Pod).encode_le(mut_slice, 0)
+  (v1 as &@pod.Pod).encode_le(mut_slice, 1)
+
+  let mut_view = @pod.PodMutView::cast(mut_slice, 12, align=4)
+  mut_view.set_f32_le(1, 7.5, field_off=8)
+  let view = mut_view.as_view()
+  assert_eq(view.length(), 2)
+  assert_eq(@pod.Vec3F32::decode_le(view, 0), v0)
+  assert_eq(@pod.Vec3F32::decode_le(view, 1), { x: 4.0, y: 5.5, z: 7.5 })
+}
+```
+
 ## Install
 
 ```bash
@@ -113,10 +138,12 @@ import {
 |:--|:--|
 | [`src/examples/tour`](src/examples/tour/main.mbt) | The whole surface in one run: every encoding, both directions, and the octet count each costs |
 | [`src/examples/frame`](src/examples/frame/main.mbt) | A length-prefixed frame — a varint length, then a payload — with the truncated case refused rather than half-read |
+| [`src/examples/pod`](src/examples/pod/main.mbt) | Validated `PodLayout`, `PodMutView` / `PodView` casting, and `Vec3F32` encode/decode over a byte buffer |
 
 ```bash
 moon run src/examples/tour
 moon run src/examples/frame
+moon run src/examples/pod
 ```
 
 ## Licence

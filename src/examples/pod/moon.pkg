@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonvar/pod" @mpod,
+  "moonbitstack/moonvar/slice",
+}
+
+pkgtype(kind: "executable")

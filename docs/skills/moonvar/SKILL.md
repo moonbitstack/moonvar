@@ -27,6 +27,7 @@ import {
 | `leb128` | seven bits an octet; `zigzag` for protobuf's signed values, `encode_signed` for what DWARF and WebAssembly write | protobuf, DWARF, WebAssembly |
 | `lenenc` | one octet below 251, else a marker and 2, 3 or 8 octets | MySQL, MariaDB |
 | `slice` | mutable byte slices, `Words128`/`Words256`, `Cursor`/`SliceWriter`, `ByteSource`/`SegmentedSource` | parsers, streaming readers |
+| `pod` | `PodLayout`, `PodView`/`PodMutView`, `Pod` trait, `Vec3F32` | binary tables, vertex buffers, IPC |
 
 ## A length-prefixed frame
 
@@ -120,5 +121,23 @@ test "slice roundtrip" {
   let src = @slice.SegmentedSource::of([w.written().to_bytes()[:]])
   let raw = @slice.read_bytes_at(src, 2L, 16)
   assert_eq(@slice.Words128::decode(raw[:], order=Little), { hi: 1UL, lo: 2UL })
+}
+```
+
+## Typed POD views
+
+```moonbit
+test "pod layout and views" {
+  let layout = @pod.PodLayout::new(12, align=4)
+  assert_eq(layout.validate(24), 2)
+  let buf = FixedArray::make(24, b'\x00')
+  let mut_slice = @slice.MutByteSlice::of(buf)
+  let v0 : @pod.Vec3F32 = { x: 1.5, y: -2.0, z: 3.25 }
+  (v0 as &@pod.Pod).encode_le(mut_slice, 0)
+  let mut_view = @pod.PodMutView::cast(mut_slice, 12, align=4)
+  mut_view.set_f32_le(1, 9.0, field_off=0)
+  let view = mut_view.as_view()
+  assert_eq(@pod.Vec3F32::decode_le(view, 0), v0)
+  assert_eq(view.get_f32_le(1, field_off=0), (9.0 : Float))
 }
 ```
