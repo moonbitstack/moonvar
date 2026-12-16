@@ -210,9 +210,12 @@
 <li><a href="#slice-Words256-write">Words256::write</a></li>
 <li><a href="#slice-Cursor-seek">Cursor::seek</a></li>
 <li><a href="#slice-Cursor-skip">Cursor::skip</a></li>
+<li><a href="#slice-MutByteSlice-at">MutByteSlice::at</a></li>
+<li><a href="#slice-MutByteSlice-set_at">MutByteSlice::set_at</a></li>
 <li><a href="#slice-MutByteSlice-sub">MutByteSlice::sub</a></li>
 <li><a href="#slice-MutByteSlice-to_array">MutByteSlice::to_array</a></li>
 <li><a href="#slice-MutByteSlice-to_bytes">MutByteSlice::to_bytes</a></li>
+<li><a href="#slice-MutByteSlice-view">MutByteSlice::view</a></li>
 <li><a href="#slice-SliceWriter-seek">SliceWriter::seek</a></li>
 <li><a href="#slice-Refused">Refused</a></li>
 </ol></li></ol>
@@ -227,7 +230,7 @@
         compiler reports for the package, and the note under it is the one written beside the
         code; both come from the sources in this repository.
       </p>
-      <p class="tiny dim" style="margin-top:0.8rem">6 packages · 160 public items</p>
+      <p class="tiny dim" style="margin-top:0.8rem">6 packages · 163 public items</p>
     </header>
 
     <div class="api-filter">
@@ -1089,6 +1092,16 @@
 <p>Advance the cursor by <code>n</code> bytes without allocating.</p>
 <pre class="sig">pub fn Cursor::skip(Self, Int32) -&gt; Unit raise Refused</pre>
 </div>
+<div class="entry" id="slice-MutByteSlice-at">
+<h3><span class="kind">method</span>MutByteSlice::at</h3>
+<p>Read a single byte at <code>index</code> (<code>slice[i]</code>), aborting if out of bounds.</p>
+<pre class="sig">pub fn MutByteSlice::at(Self, Int32) -&gt; Byte</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-set_at">
+<h3><span class="kind">method</span>MutByteSlice::set_at</h3>
+<p>Write a single byte at <code>index</code> (<code>slice[i] = b</code>), aborting if out of bounds.</p>
+<pre class="sig">pub fn MutByteSlice::set_at(Self, Int32, Byte) -&gt; Unit</pre>
+</div>
 <div class="entry" id="slice-MutByteSlice-sub">
 <h3><span class="kind">method</span>MutByteSlice::sub</h3>
 <p>Return a zero-copy sub-slice covering <code>[start, end)</code>.</p>
@@ -1103,6 +1116,11 @@
 <h3><span class="kind">method</span>MutByteSlice::to_bytes</h3>
 <p>Copy the active slice window into an immutable <code>Bytes</code>.</p>
 <pre class="sig">pub fn MutByteSlice::to_bytes(Self) -&gt; Bytes</pre>
+</div>
+<div class="entry" id="slice-MutByteSlice-view">
+<h3><span class="kind">method</span>MutByteSlice::view</h3>
+<p>Return a clamped zero-copy sub-slice (<code>slice[start:end]</code>).</p>
+<pre class="sig">pub fn MutByteSlice::view(Self, start? : Int32, end? : Int32) -&gt; Self</pre>
 </div>
 <div class="entry" id="slice-SliceWriter-seek">
 <h3><span class="kind">method</span>SliceWriter::seek</h3>
@@ -1124,7 +1142,7 @@
 
 <footer class="site">
   <div class="wrap foot">
-    <span>moonvar <!-- version -->0.3.4<!-- /version --> · Apache-2.0</span>
+    <span>moonvar <!-- version -->0.3.5<!-- /version --> · Apache-2.0</span>
     <nav aria-label="Elsewhere">
       <a href="https://github.com/moonbitstack/moonvar">GitHub</a>
       <a href="https://mooncakes.io/docs/moonbitstack/moonvar">mooncakes</a>
