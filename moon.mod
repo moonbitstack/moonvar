@@ -1,6 +1,6 @@
 name = "moonbitstack/moonvar"
 
-version = "0.3.4"
+version = "0.3.5"
 
 readme = "README.md"
 

@@ -316,6 +316,16 @@ pub fn MutByteSlice::get(
 }
 
 ///|
+/// Read a single byte at `index` (`slice[i]`), aborting if out of bounds.
+#alias("_[_]")
+pub fn MutByteSlice::at(self : MutByteSlice, index : Int32) -> Byte {
+  if index < 0 || index >= self.len {
+    abort("moonvar: MutByteSlice index \{index} out of bounds 0..\{self.len}")
+  }
+  self.buf[self.offset + index]
+}
+
+///|
 /// Write a single byte at `index` with bounds checking.
 pub fn MutByteSlice::set(
   self : MutByteSlice,
@@ -324,6 +334,49 @@ pub fn MutByteSlice::set(
 ) -> Unit raise Refused {
   let pos = self.check_window(index, 1)
   self.buf[pos] = val
+}
+
+///|
+/// Write a single byte at `index` (`slice[i] = b`), aborting if out of bounds.
+#alias("_[_]=_")
+pub fn MutByteSlice::set_at(
+  self : MutByteSlice,
+  index : Int32,
+  val : Byte,
+) -> Unit {
+  if index < 0 || index >= self.len {
+    abort("moonvar: MutByteSlice index \{index} out of bounds 0..\{self.len}")
+  }
+  self.buf[self.offset + index] = val
+}
+
+///|
+/// Return a clamped zero-copy sub-slice (`slice[start:end]`).
+#alias("_[_:_]")
+pub fn MutByteSlice::view(
+  self : MutByteSlice,
+  start~ : Int32 = 0,
+  end? : Int32,
+) -> MutByteSlice {
+  let lo = if start < 0 {
+    0
+  } else if start > self.len {
+    self.len
+  } else {
+    start
+  }
+  let hi_raw = match end {
+    Some(e) => e
+    None => self.len
+  }
+  let hi = if hi_raw < lo {
+    lo
+  } else if hi_raw > self.len {
+    self.len
+  } else {
+    hi_raw
+  }
+  { buf: self.buf, offset: self.offset + lo, len: hi - lo, }
 }
 
 ///|

@@ -60,6 +60,8 @@ pub struct MutByteSlice {
   // private fields
 }
 pub fn MutByteSlice::alloc(Int32, fill? : Byte) -> Self raise Refused
+#alias("_[_]")
+pub fn MutByteSlice::at(Self, Int32) -> Byte
 pub fn MutByteSlice::copy_from(Self, BytesView, at? : Int32) -> Unit raise Refused
 pub fn MutByteSlice::copy_from_slice(Self, Self, at? : Int32) -> Unit raise Refused
 pub fn MutByteSlice::fill(Self, Byte) -> Unit
@@ -95,9 +97,13 @@ pub fn MutByteSlice::put_u32(Self, Int32, UInt32, order? : @fixed.Order) -> Unit
 pub fn MutByteSlice::put_u64(Self, Int32, UInt64, order? : @fixed.Order) -> Unit raise Refused
 pub fn MutByteSlice::put_u8(Self, Int32, Int32) -> Unit raise Refused
 pub fn MutByteSlice::set(Self, Int32, Byte) -> Unit raise Refused
+#alias("_[_]=_")
+pub fn MutByteSlice::set_at(Self, Int32, Byte) -> Unit
 pub fn MutByteSlice::sub(Self, Int32, end? : Int32) -> Self raise Refused
 pub fn MutByteSlice::to_array(Self) -> FixedArray[Byte]
 pub fn MutByteSlice::to_bytes(Self) -> Bytes
+#alias("_[_:_]")
+pub fn MutByteSlice::view(Self, start? : Int32, end? : Int32) -> Self
 
 pub struct SegmentedSource {
   // private fields
