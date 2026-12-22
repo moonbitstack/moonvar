@@ -181,3 +181,32 @@ test "Words128 and Words256 direct encode decode and error bounds" {
     e => fail("unexpected error: \{e}")
   }
 }
+
+///|
+/// A positive short read is progress, not EOF.
+priv struct OneByteSource {
+  inner : &@slice.ByteSource
+}
+
+///|
+impl @slice.ByteSource for OneByteSource with fn length(self) {
+  self.inner.length()
+}
+
+///|
+impl @slice.ByteSource for OneByteSource with fn read_at(self, offset, dst) {
+  self.inner.read_at(offset, dst.sub(0, end=dst.length().min(1)))
+}
+
+///|
+test "read_exact_at advances the source and destination across short reads" {
+  let src : OneByteSource = { inner: @slice.BytesSource::of(b"abc"[:]), }
+  assert_eq(@slice.read_bytes_at(src, 1L, 2), b"bc")
+  try {
+    ignore(@slice.read_bytes_at(src, 1L, 3))
+    fail("expected Truncated")
+  } catch {
+    @slice.Truncated(offset=3L, need=3, avail=2) => ()
+    e => raise e
+  }
+}
