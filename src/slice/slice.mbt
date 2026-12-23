@@ -213,10 +213,10 @@ pub fn Words256::decode(
 
 ///|
 /// Zero-copy mutable view over a contiguous `FixedArray[Byte]` window.
-pub struct MutByteSlice {
-  priv buf : FixedArray[Byte]
-  priv offset : Int32
-  priv len : Int32
+struct MutByteSlice {
+  buf : FixedArray[Byte]
+  offset : Int32
+  len : Int32
 }
 
 ///|

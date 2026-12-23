@@ -6,9 +6,9 @@
 ///
 /// Failed reads raise `Refused` before advancing the cursor so callers can inspect or
 /// retry safely.
-pub struct Cursor {
-  priv data : BytesView
-  priv mut pos : Int32
+struct Cursor {
+  data : BytesView
+  mut pos : Int32
 }
 
 ///|
@@ -240,9 +240,9 @@ pub fn Cursor::read_u256(
 
 ///|
 /// Forward bounded writer into a caller-owned `MutByteSlice`.
-pub struct SliceWriter {
-  priv slice : MutByteSlice
-  priv mut pos : Int32
+struct SliceWriter {
+  slice : MutByteSlice
+  mut pos : Int32
 }
 
 ///|

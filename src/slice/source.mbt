@@ -61,8 +61,8 @@ pub fn read_bytes_at(
 
 ///|
 /// Single contiguous byte buffer implementing `ByteSource`.
-pub struct BytesSource {
-  priv data : BytesView
+struct BytesSource {
+  data : BytesView
 }
 
 ///|
@@ -97,10 +97,10 @@ pub impl ByteSource for BytesSource with fn read_at(self, offset, dst) {
 ///
 /// Uses binary search over cumulative 64-bit end offsets so cross-segment reads run in
 /// `O(log segments + copied_bytes)` without flattening the segments first.
-pub struct SegmentedSource {
-  priv segments : Array[BytesView]
-  priv ends : Array[Int64]
-  priv total : Int64
+struct SegmentedSource {
+  segments : Array[BytesView]
+  ends : Array[Int64]
+  total : Int64
 }
 
 ///|

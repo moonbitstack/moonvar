@@ -25,15 +25,11 @@ pub(all) suberror Refused {
 pub impl Show for Refused
 
 // Types and methods
-pub struct BytesSource {
-  // private fields
-}
+type BytesSource
 pub fn BytesSource::of(BytesView) -> Self
 pub impl ByteSource for BytesSource
 
-pub struct Cursor {
-  // private fields
-}
+type Cursor
 pub fn Cursor::is_empty(Self) -> Bool
 pub fn Cursor::of(BytesView) -> Self
 pub fn Cursor::pos(Self) -> Int32
@@ -56,9 +52,7 @@ pub fn Cursor::rest(Self) -> BytesView
 pub fn Cursor::seek(Self, Int32) -> Unit raise Refused
 pub fn Cursor::skip(Self, Int32) -> Unit raise Refused
 
-pub struct MutByteSlice {
-  // private fields
-}
+type MutByteSlice
 pub fn MutByteSlice::alloc(Int32, fill? : Byte) -> Self raise Refused
 #alias("_[_]")
 pub fn MutByteSlice::at(Self, Int32) -> Byte
@@ -105,15 +99,11 @@ pub fn MutByteSlice::to_bytes(Self) -> Bytes
 #alias("_[_:_]")
 pub fn MutByteSlice::view(Self, start? : Int32, end? : Int32) -> Self
 
-pub struct SegmentedSource {
-  // private fields
-}
+type SegmentedSource
 pub fn SegmentedSource::of(Array[BytesView]) -> Self raise Refused
 pub impl ByteSource for SegmentedSource
 
-pub struct SliceWriter {
-  // private fields
-}
+type SliceWriter
 pub fn SliceWriter::of(MutByteSlice) -> Self
 pub fn SliceWriter::pos(Self) -> Int32
 pub fn SliceWriter::remaining(Self) -> Int32
