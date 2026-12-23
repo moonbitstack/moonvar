@@ -57,3 +57,13 @@ pub fn law_slice_subrange_ordered(
 } {
   start <= cap && end_pos - start >= 0
 }
+
+///|
+pub fn law_varint_len_bounded(
+  len : Int32,
+) -> Bool where {
+  proof_require: len >= 1 && len <= 10,
+  proof_ensure: res => res,
+} {
+  len >= 1 && len <= 10
+}

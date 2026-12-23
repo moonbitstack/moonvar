@@ -12,6 +12,8 @@ pub fn law_pod_index_in_range(Int32, Int32) -> Bool
 
 pub fn law_slice_subrange_ordered(Int32, Int32, Int32) -> Bool
 
+pub fn law_varint_len_bounded(Int32) -> Bool
+
 // Errors
 
 // Types and methods
