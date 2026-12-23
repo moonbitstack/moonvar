@@ -57,7 +57,7 @@ PACKAGES = [
 ]
 
 DECL = re.compile(
-    r"^pub(?:\((?:all|open)\))?\s+(fn|let|struct|enum|suberror|trait|type|using)\s+"
+    r"^(?:pub(?:\((?:all|open)\))?\s+)?(fn|let|struct|enum|suberror|trait|type|using)\s+"
     r"([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)"
 )
 TRAIT_METHODS = re.compile(
@@ -181,6 +181,10 @@ def items_of(folder):
             if not line.rstrip().endswith("{"):
                 items.append(block)
                 block = None
+            continue
+        m = re.match(r"type\s+(\w+)", line)
+        if m:
+            items.append({"kind": "struct", "name": m.group(1), "sig": line, "variants": []})
             continue
         m = re.match(r"pub\s+using\s+(@?[\w./]+)\s+\{type\s+(\w+)\}", line)
         if m:

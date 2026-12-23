@@ -593,21 +593,18 @@
 <div class="entry" id="slice-BytesSource">
 <h3><span class="kind ty">struct</span>BytesSource</h3>
 <p>Single contiguous byte buffer implementing <code>ByteSource</code>.</p>
-<pre class="sig">pub struct BytesSource {</pre>
-<ul class="variants"><li>// private fields</li></ul>
+<pre class="sig">type BytesSource</pre>
 <p>Implements <code>ByteSource</code>.</p>
 </div>
 <div class="entry" id="slice-Cursor">
 <h3><span class="kind ty">struct</span>Cursor</h3>
 <p>Forward bounded reader over an immutable <code>BytesView</code>. Failed reads raise <code>Refused</code> before advancing the cursor so callers can inspect or retry safely.</p>
-<pre class="sig">pub struct Cursor {</pre>
-<ul class="variants"><li>// private fields</li></ul>
+<pre class="sig">type Cursor</pre>
 </div>
 <div class="entry" id="slice-MutByteSlice">
 <h3><span class="kind ty">struct</span>MutByteSlice</h3>
 <p>Zero-copy mutable view over a contiguous <code>FixedArray[Byte]</code> window.</p>
-<pre class="sig">pub struct MutByteSlice {</pre>
-<ul class="variants"><li>// private fields</li></ul>
+<pre class="sig">type MutByteSlice</pre>
 </div>
 <div class="entry" id="slice-Order">
 <h3><span class="kind">using</span>Order</h3>
@@ -617,15 +614,13 @@
 <div class="entry" id="slice-SegmentedSource">
 <h3><span class="kind ty">struct</span>SegmentedSource</h3>
 <p>Discontiguous sequence of byte views presented as one virtual 64-bit <code>ByteSource</code>. Uses binary search over cumulative 64-bit end offsets so cross-segment reads run in <code>O(log segments + copied_bytes)</code> without flattening the segments first.</p>
-<pre class="sig">pub struct SegmentedSource {</pre>
-<ul class="variants"><li>// private fields</li></ul>
+<pre class="sig">type SegmentedSource</pre>
 <p>Implements <code>ByteSource</code>.</p>
 </div>
 <div class="entry" id="slice-SliceWriter">
 <h3><span class="kind ty">struct</span>SliceWriter</h3>
 <p>Forward bounded writer into a caller-owned <code>MutByteSlice</code>.</p>
-<pre class="sig">pub struct SliceWriter {</pre>
-<ul class="variants"><li>// private fields</li></ul>
+<pre class="sig">type SliceWriter</pre>
 </div>
 <div class="entry" id="slice-Words128">
 <h3><span class="kind ty">struct</span>Words128</h3>
