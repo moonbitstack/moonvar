@@ -60,6 +60,76 @@ pub fn read_bytes_at(
 }
 
 ///|
+/// Read an unsigned 16-bit integer from `src` at 64-bit `offset` using `order`.
+pub fn read_u16_at(
+  src : &ByteSource,
+  offset : Int64,
+  order~ : @fixed.Order = Little,
+) -> Int32 raise Refused {
+  let raw = read_bytes_at(src, offset, 2)
+  match @fixed.read_u16(raw[:], at=0, order~) {
+    Some(v) => v
+    None => raise Truncated(offset~, need=2, avail=raw.length())
+  }
+}
+
+///|
+/// Read a signed 32-bit integer from `src` at 64-bit `offset` using `order`.
+pub fn read_i32_at(
+  src : &ByteSource,
+  offset : Int64,
+  order~ : @fixed.Order = Little,
+) -> Int32 raise Refused {
+  let raw = read_bytes_at(src, offset, 4)
+  match @fixed.read_i32(raw[:], at=0, order~) {
+    Some(v) => v
+    None => raise Truncated(offset~, need=4, avail=raw.length())
+  }
+}
+
+///|
+/// Read an unsigned 32-bit integer from `src` at 64-bit `offset` using `order`.
+pub fn read_u32_at(
+  src : &ByteSource,
+  offset : Int64,
+  order~ : @fixed.Order = Little,
+) -> UInt32 raise Refused {
+  let raw = read_bytes_at(src, offset, 4)
+  match @fixed.read_u32(raw[:], at=0, order~) {
+    Some(v) => v
+    None => raise Truncated(offset~, need=4, avail=raw.length())
+  }
+}
+
+///|
+/// Read a signed 64-bit integer from `src` at 64-bit `offset` using `order`.
+pub fn read_i64_at(
+  src : &ByteSource,
+  offset : Int64,
+  order~ : @fixed.Order = Little,
+) -> Int64 raise Refused {
+  let raw = read_bytes_at(src, offset, 8)
+  match @fixed.read_i64(raw[:], at=0, order~) {
+    Some(v) => v
+    None => raise Truncated(offset~, need=8, avail=raw.length())
+  }
+}
+
+///|
+/// Read an unsigned 64-bit integer from `src` at 64-bit `offset` using `order`.
+pub fn read_u64_at(
+  src : &ByteSource,
+  offset : Int64,
+  order~ : @fixed.Order = Little,
+) -> UInt64 raise Refused {
+  let raw = read_bytes_at(src, offset, 8)
+  match @fixed.read_u64(raw[:], at=0, order~) {
+    Some(v) => v
+    None => raise Truncated(offset~, need=8, avail=raw.length())
+  }
+}
+
+///|
 /// Single contiguous byte buffer implementing `ByteSource`.
 struct BytesSource {
   data : BytesView

@@ -92,10 +92,11 @@ pub fn PodView::elem_slice(
 }
 
 ///|
-pub fn PodView::get_u16_le(
+pub fn PodView::get_u16(
   self : PodView,
   idx : Int32,
   field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
 ) -> Int32 raise @slice.Refused {
   let off = check_index(
     self.count,
@@ -105,7 +106,7 @@ pub fn PodView::get_u16_le(
     2,
     self.bytes.length(),
   )
-  match @fixed.read_u16(self.bytes, at=off, order=@fixed.Order::Little) {
+  match @fixed.read_u16(self.bytes, at=off, order~) {
     Some(v) => v
     None =>
       raise @slice.Refused::OutOfBounds(
@@ -117,10 +118,29 @@ pub fn PodView::get_u16_le(
 }
 
 ///|
-pub fn PodView::get_i32_le(
+pub fn PodView::get_u16_le(
   self : PodView,
   idx : Int32,
   field_off~ : Int32 = 0,
+) -> Int32 raise @slice.Refused {
+  self.get_u16(idx, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodView::get_u16_be(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+) -> Int32 raise @slice.Refused {
+  self.get_u16(idx, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodView::get_i32(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
 ) -> Int32 raise @slice.Refused {
   let off = check_index(
     self.count,
@@ -130,7 +150,51 @@ pub fn PodView::get_i32_le(
     4,
     self.bytes.length(),
   )
-  match @fixed.read_i32(self.bytes, at=off, order=@fixed.Order::Little) {
+  match @fixed.read_i32(self.bytes, at=off, order~) {
+    Some(v) => v
+    None =>
+      raise @slice.Refused::OutOfBounds(
+        offset=off,
+        need=4,
+        avail=self.bytes.length(),
+      )
+  }
+}
+
+///|
+pub fn PodView::get_i32_le(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+) -> Int32 raise @slice.Refused {
+  self.get_i32(idx, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodView::get_i32_be(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+) -> Int32 raise @slice.Refused {
+  self.get_i32(idx, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodView::get_u32(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
+) -> UInt32 raise @slice.Refused {
+  let off = check_index(
+    self.count,
+    self.layout.elem_size,
+    idx,
+    field_off,
+    4,
+    self.bytes.length(),
+  )
+  match @fixed.read_u32(self.bytes, at=off, order~) {
     Some(v) => v
     None =>
       raise @slice.Refused::OutOfBounds(
@@ -147,20 +211,39 @@ pub fn PodView::get_u32_le(
   idx : Int32,
   field_off~ : Int32 = 0,
 ) -> UInt32 raise @slice.Refused {
+  self.get_u32(idx, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodView::get_u32_be(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+) -> UInt32 raise @slice.Refused {
+  self.get_u32(idx, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodView::get_u64(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
+) -> UInt64 raise @slice.Refused {
   let off = check_index(
     self.count,
     self.layout.elem_size,
     idx,
     field_off,
-    4,
+    8,
     self.bytes.length(),
   )
-  match @fixed.read_u32(self.bytes, at=off, order=@fixed.Order::Little) {
+  match @fixed.read_u64(self.bytes, at=off, order~) {
     Some(v) => v
     None =>
       raise @slice.Refused::OutOfBounds(
         offset=off,
-        need=4,
+        need=8,
         avail=self.bytes.length(),
       )
   }
@@ -172,30 +255,24 @@ pub fn PodView::get_u64_le(
   idx : Int32,
   field_off~ : Int32 = 0,
 ) -> UInt64 raise @slice.Refused {
-  let off = check_index(
-    self.count,
-    self.layout.elem_size,
-    idx,
-    field_off,
-    8,
-    self.bytes.length(),
-  )
-  match @fixed.read_u64(self.bytes, at=off, order=@fixed.Order::Little) {
-    Some(v) => v
-    None =>
-      raise @slice.Refused::OutOfBounds(
-        offset=off,
-        need=8,
-        avail=self.bytes.length(),
-      )
-  }
+  self.get_u64(idx, field_off~, order=@fixed.Order::Little)
 }
 
 ///|
-pub fn PodView::get_f32_le(
+pub fn PodView::get_u64_be(
   self : PodView,
   idx : Int32,
   field_off~ : Int32 = 0,
+) -> UInt64 raise @slice.Refused {
+  self.get_u64(idx, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodView::get_f32(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
 ) -> Float raise @slice.Refused {
   let off = check_index(
     self.count,
@@ -205,7 +282,7 @@ pub fn PodView::get_f32_le(
     4,
     self.bytes.length(),
   )
-  match @fixed.read_f32(self.bytes, at=off, order=@fixed.Order::Little) {
+  match @fixed.read_f32(self.bytes, at=off, order~) {
     Some(v) => v
     None =>
       raise @slice.Refused::OutOfBounds(
@@ -217,10 +294,20 @@ pub fn PodView::get_f32_le(
 }
 
 ///|
-pub fn PodView::get_f64_le(
+pub fn PodView::get_f32_le(
   self : PodView,
   idx : Int32,
   field_off~ : Int32 = 0,
+) -> Float raise @slice.Refused {
+  self.get_f32(idx, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodView::get_f64(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
 ) -> Double raise @slice.Refused {
   let off = check_index(
     self.count,
@@ -230,7 +317,7 @@ pub fn PodView::get_f64_le(
     8,
     self.bytes.length(),
   )
-  match @fixed.read_f64(self.bytes, at=off, order=@fixed.Order::Little) {
+  match @fixed.read_f64(self.bytes, at=off, order~) {
     Some(v) => v
     None =>
       raise @slice.Refused::OutOfBounds(
@@ -239,6 +326,15 @@ pub fn PodView::get_f64_le(
         avail=self.bytes.length(),
       )
   }
+}
+
+///|
+pub fn PodView::get_f64_le(
+  self : PodView,
+  idx : Int32,
+  field_off~ : Int32 = 0,
+) -> Double raise @slice.Refused {
+  self.get_f64(idx, field_off~, order=@fixed.Order::Little)
 }
 
 ///|
@@ -265,11 +361,12 @@ pub fn PodMutView::length(self : PodMutView) -> Int32 {
 }
 
 ///|
-pub fn PodMutView::set_u16_le(
+pub fn PodMutView::set_u16(
   self : PodMutView,
   idx : Int32,
   val : Int32,
   field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
 ) -> Unit raise @slice.Refused {
   let off = check_index(
     self.count,
@@ -279,7 +376,46 @@ pub fn PodMutView::set_u16_le(
     2,
     self.slice.length(),
   )
-  self.slice.put_u16(off, val, order=@fixed.Order::Little)
+  self.slice.put_u16(off, val, order~)
+}
+
+///|
+pub fn PodMutView::set_u16_le(
+  self : PodMutView,
+  idx : Int32,
+  val : Int32,
+  field_off~ : Int32 = 0,
+) -> Unit raise @slice.Refused {
+  self.set_u16(idx, val, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodMutView::set_u16_be(
+  self : PodMutView,
+  idx : Int32,
+  val : Int32,
+  field_off~ : Int32 = 0,
+) -> Unit raise @slice.Refused {
+  self.set_u16(idx, val, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodMutView::set_i32(
+  self : PodMutView,
+  idx : Int32,
+  val : Int32,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
+) -> Unit raise @slice.Refused {
+  let off = check_index(
+    self.count,
+    self.layout.elem_size,
+    idx,
+    field_off,
+    4,
+    self.slice.length(),
+  )
+  self.slice.put_i32(off, val, order~)
 }
 
 ///|
@@ -289,6 +425,27 @@ pub fn PodMutView::set_i32_le(
   val : Int32,
   field_off~ : Int32 = 0,
 ) -> Unit raise @slice.Refused {
+  self.set_i32(idx, val, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodMutView::set_i32_be(
+  self : PodMutView,
+  idx : Int32,
+  val : Int32,
+  field_off~ : Int32 = 0,
+) -> Unit raise @slice.Refused {
+  self.set_i32(idx, val, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodMutView::set_u32(
+  self : PodMutView,
+  idx : Int32,
+  val : UInt32,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
+) -> Unit raise @slice.Refused {
   let off = check_index(
     self.count,
     self.layout.elem_size,
@@ -297,7 +454,7 @@ pub fn PodMutView::set_i32_le(
     4,
     self.slice.length(),
   )
-  self.slice.put_i32(off, val, order=@fixed.Order::Little)
+  self.slice.put_u32(off, val, order~)
 }
 
 ///|
@@ -307,15 +464,36 @@ pub fn PodMutView::set_u32_le(
   val : UInt32,
   field_off~ : Int32 = 0,
 ) -> Unit raise @slice.Refused {
+  self.set_u32(idx, val, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodMutView::set_u32_be(
+  self : PodMutView,
+  idx : Int32,
+  val : UInt32,
+  field_off~ : Int32 = 0,
+) -> Unit raise @slice.Refused {
+  self.set_u32(idx, val, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodMutView::set_u64(
+  self : PodMutView,
+  idx : Int32,
+  val : UInt64,
+  field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
+) -> Unit raise @slice.Refused {
   let off = check_index(
     self.count,
     self.layout.elem_size,
     idx,
     field_off,
-    4,
+    8,
     self.slice.length(),
   )
-  self.slice.put_u32(off, val, order=@fixed.Order::Little)
+  self.slice.put_u64(off, val, order~)
 }
 
 ///|
@@ -325,23 +503,26 @@ pub fn PodMutView::set_u64_le(
   val : UInt64,
   field_off~ : Int32 = 0,
 ) -> Unit raise @slice.Refused {
-  let off = check_index(
-    self.count,
-    self.layout.elem_size,
-    idx,
-    field_off,
-    8,
-    self.slice.length(),
-  )
-  self.slice.put_u64(off, val, order=@fixed.Order::Little)
+  self.set_u64(idx, val, field_off~, order=@fixed.Order::Little)
 }
 
 ///|
-pub fn PodMutView::set_f32_le(
+pub fn PodMutView::set_u64_be(
+  self : PodMutView,
+  idx : Int32,
+  val : UInt64,
+  field_off~ : Int32 = 0,
+) -> Unit raise @slice.Refused {
+  self.set_u64(idx, val, field_off~, order=@fixed.Order::Big)
+}
+
+///|
+pub fn PodMutView::set_f32(
   self : PodMutView,
   idx : Int32,
   val : Float,
   field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
 ) -> Unit raise @slice.Refused {
   let off = check_index(
     self.count,
@@ -351,15 +532,26 @@ pub fn PodMutView::set_f32_le(
     4,
     self.slice.length(),
   )
-  self.slice.put_f32(off, val, order=@fixed.Order::Little)
+  self.slice.put_f32(off, val, order~)
 }
 
 ///|
-pub fn PodMutView::set_f64_le(
+pub fn PodMutView::set_f32_le(
+  self : PodMutView,
+  idx : Int32,
+  val : Float,
+  field_off~ : Int32 = 0,
+) -> Unit raise @slice.Refused {
+  self.set_f32(idx, val, field_off~, order=@fixed.Order::Little)
+}
+
+///|
+pub fn PodMutView::set_f64(
   self : PodMutView,
   idx : Int32,
   val : Double,
   field_off~ : Int32 = 0,
+  order~ : @fixed.Order = Little,
 ) -> Unit raise @slice.Refused {
   let off = check_index(
     self.count,
@@ -369,7 +561,17 @@ pub fn PodMutView::set_f64_le(
     8,
     self.slice.length(),
   )
-  self.slice.put_f64(off, val, order=@fixed.Order::Little)
+  self.slice.put_f64(off, val, order~)
+}
+
+///|
+pub fn PodMutView::set_f64_le(
+  self : PodMutView,
+  idx : Int32,
+  val : Double,
+  field_off~ : Int32 = 0,
+) -> Unit raise @slice.Refused {
+  self.set_f64(idx, val, field_off~, order=@fixed.Order::Little)
 }
 
 ///|

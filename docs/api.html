@@ -173,6 +173,11 @@
 <li><a href="#slice-SliceWriter-remaining">SliceWriter::remaining</a></li>
 <li><a href="#slice-read_bytes_at">read_bytes_at</a></li>
 <li><a href="#slice-read_exact_at">read_exact_at</a></li>
+<li><a href="#slice-read_i32_at">read_i32_at</a></li>
+<li><a href="#slice-read_i64_at">read_i64_at</a></li>
+<li><a href="#slice-read_u16_at">read_u16_at</a></li>
+<li><a href="#slice-read_u32_at">read_u32_at</a></li>
+<li><a href="#slice-read_u64_at">read_u64_at</a></li>
 <li><a href="#slice-MutByteSlice-copy_from">MutByteSlice::copy_from</a></li>
 <li><a href="#slice-MutByteSlice-copy_from_slice">MutByteSlice::copy_from_slice</a></li>
 <li><a href="#slice-MutByteSlice-fill">MutByteSlice::fill</a></li>
@@ -230,7 +235,7 @@
         compiler reports for the package, and the note under it is the one written beside the
         code; both come from the sources in this repository.
       </p>
-      <p class="tiny dim" style="margin-top:0.8rem">6 packages · 163 public items</p>
+      <p class="tiny dim" style="margin-top:0.8rem">6 packages · 168 public items</p>
     </header>
 
     <div class="api-filter">
@@ -900,6 +905,31 @@
 <p>Read up to <code>dst.length()</code> bytes into <code>dst</code> starting at <code>offset</code>, raising <code>Truncated</code> only when fewer bytes exist before EOF than <code>dst.length()</code>.</p>
 <pre class="sig">pub fn read_exact_at(&amp;ByteSource, Int64, MutByteSlice) -&gt; Unit raise Refused</pre>
 </div>
+<div class="entry" id="slice-read_i32_at">
+<h3><span class="kind">fn</span>read_i32_at</h3>
+<p>Read a signed 32-bit integer from <code>src</code> at 64-bit <code>offset</code> using <code>order</code>.</p>
+<pre class="sig">pub fn read_i32_at(&amp;ByteSource, Int64, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-read_i64_at">
+<h3><span class="kind">fn</span>read_i64_at</h3>
+<p>Read a signed 64-bit integer from <code>src</code> at 64-bit <code>offset</code> using <code>order</code>.</p>
+<pre class="sig">pub fn read_i64_at(&amp;ByteSource, Int64, order? : @fixed.Order) -&gt; Int64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-read_u16_at">
+<h3><span class="kind">fn</span>read_u16_at</h3>
+<p>Read an unsigned 16-bit integer from <code>src</code> at 64-bit <code>offset</code> using <code>order</code>.</p>
+<pre class="sig">pub fn read_u16_at(&amp;ByteSource, Int64, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-read_u32_at">
+<h3><span class="kind">fn</span>read_u32_at</h3>
+<p>Read an unsigned 32-bit integer from <code>src</code> at 64-bit <code>offset</code> using <code>order</code>.</p>
+<pre class="sig">pub fn read_u32_at(&amp;ByteSource, Int64, order? : @fixed.Order) -&gt; UInt32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-read_u64_at">
+<h3><span class="kind">fn</span>read_u64_at</h3>
+<p>Read an unsigned 64-bit integer from <code>src</code> at 64-bit <code>offset</code> using <code>order</code>.</p>
+<pre class="sig">pub fn read_u64_at(&amp;ByteSource, Int64, order? : @fixed.Order) -&gt; UInt64 raise Refused</pre>
+</div>
 <h4 class="group">Writers</h4>
 <div class="entry" id="slice-MutByteSlice-copy_from">
 <h3><span class="kind">method</span>MutByteSlice::copy_from</h3>
@@ -1137,7 +1167,7 @@
 
 <footer class="site">
   <div class="wrap foot">
-    <span>moonvar <!-- version -->0.4.0<!-- /version --> · Apache-2.0</span>
+    <span>moonvar <!-- version -->0.5.0<!-- /version --> · Apache-2.0</span>
     <nav aria-label="Elsewhere">
       <a href="https://github.com/moonbitstack/moonvar">GitHub</a>
       <a href="https://mooncakes.io/docs/moonbitstack/moonvar">mooncakes</a>

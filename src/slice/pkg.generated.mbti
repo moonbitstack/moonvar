@@ -12,6 +12,16 @@ pub fn read_bytes_at(&ByteSource, Int64, Int32) -> Bytes raise Refused
 
 pub fn read_exact_at(&ByteSource, Int64, MutByteSlice) -> Unit raise Refused
 
+pub fn read_i32_at(&ByteSource, Int64, order? : @fixed.Order) -> Int32 raise Refused
+
+pub fn read_i64_at(&ByteSource, Int64, order? : @fixed.Order) -> Int64 raise Refused
+
+pub fn read_u16_at(&ByteSource, Int64, order? : @fixed.Order) -> Int32 raise Refused
+
+pub fn read_u32_at(&ByteSource, Int64, order? : @fixed.Order) -> UInt32 raise Refused
+
+pub fn read_u64_at(&ByteSource, Int64, order? : @fixed.Order) -> UInt64 raise Refused
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {

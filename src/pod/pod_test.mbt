@@ -35,3 +35,28 @@ test "pod rejects mis-sized buffer and out-of-bounds access" {
   }
   assert_true(oob)
 }
+
+///|
+test "pod endian-parameterized and big-endian accessors + ByteSource int readers" {
+  let buf = FixedArray::make(16, b'\x00')
+  let mv = @pod.PodMutView::cast(@slice.MutByteSlice::of(buf), 16, align=4)
+  mv.set_u16_be(0, 0x1234, field_off=0)
+  mv.set_i32_be(0, -0x01020304, field_off=2)
+  mv.set_u32_be(0, 0x89ABCDEFU, field_off=6)
+  mv.set_u64_be(0, 0x0123456789ABCDEFUL, field_off=8)
+
+  let v = mv.as_view()
+  assert_eq(v.get_u16_be(0, field_off=0), 0x1234)
+  assert_eq(v.get_u16(0, field_off=0, order=@fixed.Order::Big), 0x1234)
+  assert_eq(v.get_i32_be(0, field_off=2), -0x01020304)
+  assert_eq(v.get_u64_be(0, field_off=8), 0x0123456789ABCDEFUL)
+
+  let raw = v.elem_slice(0)
+  let src = @slice.BytesSource::of(raw)
+  assert_eq(@slice.read_u16_at(src, 0L, order=@fixed.Order::Big), 0x1234)
+  assert_eq(@slice.read_i32_at(src, 2L, order=@fixed.Order::Big), -0x01020304)
+  assert_eq(
+    @slice.read_u64_at(src, 8L, order=@fixed.Order::Big),
+    0x0123456789ABCDEFUL,
+  )
+}

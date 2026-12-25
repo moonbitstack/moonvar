@@ -3,6 +3,7 @@ package "moonbitstack/moonvar/pod"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonvar/fixed",
   "moonbitstack/moonvar/slice",
 }
 
@@ -27,11 +28,21 @@ pub struct PodMutView {
 pub fn PodMutView::as_view(Self) -> PodView raise @slice.Refused
 pub fn PodMutView::cast(@slice.MutByteSlice, Int32, align? : Int32) -> Self raise @slice.Refused
 pub fn PodMutView::length(Self) -> Int32
+pub fn PodMutView::set_f32(Self, Int32, Float, field_off? : Int32, order? : @fixed.Order) -> Unit raise @slice.Refused
 pub fn PodMutView::set_f32_le(Self, Int32, Float, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_f64(Self, Int32, Double, field_off? : Int32, order? : @fixed.Order) -> Unit raise @slice.Refused
 pub fn PodMutView::set_f64_le(Self, Int32, Double, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_i32(Self, Int32, Int32, field_off? : Int32, order? : @fixed.Order) -> Unit raise @slice.Refused
+pub fn PodMutView::set_i32_be(Self, Int32, Int32, field_off? : Int32) -> Unit raise @slice.Refused
 pub fn PodMutView::set_i32_le(Self, Int32, Int32, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u16(Self, Int32, Int32, field_off? : Int32, order? : @fixed.Order) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u16_be(Self, Int32, Int32, field_off? : Int32) -> Unit raise @slice.Refused
 pub fn PodMutView::set_u16_le(Self, Int32, Int32, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u32(Self, Int32, UInt32, field_off? : Int32, order? : @fixed.Order) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u32_be(Self, Int32, UInt32, field_off? : Int32) -> Unit raise @slice.Refused
 pub fn PodMutView::set_u32_le(Self, Int32, UInt32, field_off? : Int32) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u64(Self, Int32, UInt64, field_off? : Int32, order? : @fixed.Order) -> Unit raise @slice.Refused
+pub fn PodMutView::set_u64_be(Self, Int32, UInt64, field_off? : Int32) -> Unit raise @slice.Refused
 pub fn PodMutView::set_u64_le(Self, Int32, UInt64, field_off? : Int32) -> Unit raise @slice.Refused
 
 pub struct PodView {
@@ -41,11 +52,21 @@ pub struct PodView {
 }
 pub fn PodView::cast(BytesView, Int32, align? : Int32) -> Self raise @slice.Refused
 pub fn PodView::elem_slice(Self, Int32) -> BytesView raise @slice.Refused
+pub fn PodView::get_f32(Self, Int32, field_off? : Int32, order? : @fixed.Order) -> Float raise @slice.Refused
 pub fn PodView::get_f32_le(Self, Int32, field_off? : Int32) -> Float raise @slice.Refused
+pub fn PodView::get_f64(Self, Int32, field_off? : Int32, order? : @fixed.Order) -> Double raise @slice.Refused
 pub fn PodView::get_f64_le(Self, Int32, field_off? : Int32) -> Double raise @slice.Refused
+pub fn PodView::get_i32(Self, Int32, field_off? : Int32, order? : @fixed.Order) -> Int32 raise @slice.Refused
+pub fn PodView::get_i32_be(Self, Int32, field_off? : Int32) -> Int32 raise @slice.Refused
 pub fn PodView::get_i32_le(Self, Int32, field_off? : Int32) -> Int32 raise @slice.Refused
+pub fn PodView::get_u16(Self, Int32, field_off? : Int32, order? : @fixed.Order) -> Int32 raise @slice.Refused
+pub fn PodView::get_u16_be(Self, Int32, field_off? : Int32) -> Int32 raise @slice.Refused
 pub fn PodView::get_u16_le(Self, Int32, field_off? : Int32) -> Int32 raise @slice.Refused
+pub fn PodView::get_u32(Self, Int32, field_off? : Int32, order? : @fixed.Order) -> UInt32 raise @slice.Refused
+pub fn PodView::get_u32_be(Self, Int32, field_off? : Int32) -> UInt32 raise @slice.Refused
 pub fn PodView::get_u32_le(Self, Int32, field_off? : Int32) -> UInt32 raise @slice.Refused
+pub fn PodView::get_u64(Self, Int32, field_off? : Int32, order? : @fixed.Order) -> UInt64 raise @slice.Refused
+pub fn PodView::get_u64_be(Self, Int32, field_off? : Int32) -> UInt64 raise @slice.Refused
 pub fn PodView::get_u64_le(Self, Int32, field_off? : Int32) -> UInt64 raise @slice.Refused
 pub fn PodView::length(Self) -> Int32
 
