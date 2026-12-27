@@ -7,4 +7,12 @@ test "moonvar formal laws" {
   assert_true(@laws.law_slice_subrange_ordered(2, 5, 10))
   assert_true(@laws.law_varint_len_bounded(1))
   assert_true(@laws.law_varint_len_bounded(10))
+  assert_true(@laws.law_zigzag_bijection(-42L))
+  assert_true(@laws.law_quic_tag_partition(0))
+  assert_true(@laws.law_quic_tag_partition(3))
+  assert_true(@laws.law_vint_ctz_length(0))
+  assert_true(@laws.law_vint_ctz_length(8))
+  assert_true(@laws.law_bit_cursor_advance(4, 12, 64))
+  assert_true(@laws.law_bp128_block_bytes(0))
+  assert_true(@laws.law_bp128_block_bytes(32))
 }

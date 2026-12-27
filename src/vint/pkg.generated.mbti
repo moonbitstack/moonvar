@@ -1,0 +1,41 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonvar/vint"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn decode(BytesView, at? : Int32) -> (UInt64, Int32) raise Refused
+
+pub fn decode_ebml(BytesView, at? : Int32) -> (UInt64, Int32) raise Refused
+
+pub let ebml_max : UInt64
+
+pub fn encode(UInt64) -> Bytes
+
+pub fn encode_ebml(UInt64) -> Bytes raise Refused
+
+pub fn size(UInt64) -> Int32
+
+pub fn size_ebml(UInt64) -> Int32 raise Refused
+
+pub fn write(@buffer.Buffer, UInt64) -> Unit
+
+pub fn write_slice(FixedArray[Byte], Int32, UInt64) -> Int32 raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Truncated(need~ : Int32, avail~ : Int32)
+  Overflow(String)
+  InvalidMarker(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+
+// Type aliases
+
+// Traits

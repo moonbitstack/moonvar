@@ -1,0 +1,6 @@
+// Trailing-zero prefix varint (vint64/UTF-8 style) and RFC 8794 EBML VINT:
+// https://www.rfc-editor.org/rfc/rfc8794
+
+import {
+  "moonbitlang/core/buffer",
+}

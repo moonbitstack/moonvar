@@ -1,0 +1,64 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonvar/bit"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Truncated(need~ : Int32, avail~ : Int32)
+  InvalidWidth(Int32)
+  Overflow(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BitOrder {
+  Msb
+  Lsb
+}
+
+pub struct BitReader {
+  data : BytesView
+  order : BitOrder
+  mut byte_pos : Int32
+  mut acc : UInt64
+  mut acc_bits : Int32
+}
+pub fn BitReader::align(Self) -> Unit
+pub fn BitReader::bits_remaining(Self) -> Int32
+pub fn BitReader::is_empty(Self) -> Bool
+pub fn BitReader::of(BytesView, order? : BitOrder) -> Self
+pub fn BitReader::peek_bits(Self, Int32) -> UInt64 raise Refused
+pub fn BitReader::pos_bits(Self) -> Int32
+pub fn BitReader::read_bits(Self, Int32) -> UInt64 raise Refused
+pub fn BitReader::read_bool(Self) -> Bool raise Refused
+pub fn BitReader::read_se(Self) -> Int64 raise Refused
+pub fn BitReader::read_ue(Self) -> UInt64 raise Refused
+pub fn BitReader::skip_bits(Self, Int32) -> Unit raise Refused
+
+pub struct BitWriter {
+  buf : @buffer.Buffer
+  order : BitOrder
+  mut acc : UInt64
+  mut acc_bits : Int32
+  mut total_bits : Int32
+}
+pub fn BitWriter::align(Self) -> Unit
+pub fn BitWriter::bits_written(Self) -> Int32
+pub fn BitWriter::of(order? : BitOrder, capacity? : Int32) -> Self
+pub fn BitWriter::to_bytes(Self) -> Bytes
+pub fn BitWriter::write_bits(Self, UInt64, Int32) -> Unit raise Refused
+pub fn BitWriter::write_bool(Self, Bool) -> Unit raise Refused
+pub fn BitWriter::write_se(Self, Int64) -> Unit raise Refused
+pub fn BitWriter::write_ue(Self, UInt64) -> Unit raise Refused
+
+// Type aliases
+
+// Traits

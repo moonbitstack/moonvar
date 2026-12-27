@@ -1,0 +1,7 @@
+// Root zero-implementation narrow-waist facade re-exporting core moonvar types.
+
+import {
+  "moonbitstack/moonvar/fixed",
+  "moonbitstack/moonvar/slice",
+  "moonbitstack/moonvar/pod",
+}

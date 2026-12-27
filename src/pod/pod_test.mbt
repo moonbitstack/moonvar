@@ -60,3 +60,28 @@ test "pod endian-parameterized and big-endian accessors + ByteSource int readers
     0x0123456789ABCDEFUL,
   )
 }
+
+///|
+test "PodSlice and PodMutSlice typed projection and big-endian Vec3F32" {
+  let buf = FixedArray::make(24, b'\x00')
+  let mv = @pod.PodMutView::cast(@slice.MutByteSlice::of(buf), 12, align=4)
+  let ms : @pod.PodMutSlice[@pod.Vec3F32] = @pod.PodMutSlice::of(
+    mv,
+    (v, s, i) => (v as &@pod.Pod).encode_be(s, i),
+    (view, i) => @pod.Vec3F32::decode_be(view, i),
+  )
+  let p0 : @pod.Vec3F32 = { x: 1.0, y: 2.0, z: 3.0, }
+  let p1 : @pod.Vec3F32 = { x: -4.5, y: 5.25, z: 6.75, }
+  ms[0] = p0
+  ms[1] = p1
+  assert_eq(ms.length(), 2)
+  assert_eq(ms[0], p0)
+  assert_eq(ms[1], p1)
+
+  let ro = ms.as_slice()
+  let collected : Array[@pod.Vec3F32] = []
+  for item in ro.iter() {
+    collected.push(item)
+  }
+  assert_eq(collected, [p0, p1])
+}

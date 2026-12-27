@@ -39,6 +39,16 @@ type BytesSource
 pub fn BytesSource::of(BytesView) -> Self
 pub impl ByteSource for BytesSource
 
+pub struct Chain {
+  first : &Buf
+  second : &Buf
+}
+pub fn Chain::advance(Self, Int32) -> Unit raise Refused
+pub fn Chain::chunk(Self) -> BytesView
+pub fn Chain::of(&Buf, &Buf) -> Self
+pub fn Chain::remaining(Self) -> Int32
+pub impl Buf for Chain
+
 type Cursor
 pub fn Cursor::is_empty(Self) -> Bool
 pub fn Cursor::of(BytesView) -> Self
@@ -61,6 +71,14 @@ pub fn Cursor::remaining(Self) -> Int32
 pub fn Cursor::rest(Self) -> BytesView
 pub fn Cursor::seek(Self, Int32) -> Unit raise Refused
 pub fn Cursor::skip(Self, Int32) -> Unit raise Refused
+pub impl Buf for Cursor
+
+pub struct IoSlice {
+  view : BytesView
+}
+pub fn IoSlice::as_bytes(Self) -> BytesView
+pub fn IoSlice::length(Self) -> Int32
+pub fn IoSlice::of(BytesView) -> Self
 
 type MutByteSlice
 pub fn MutByteSlice::alloc(Int32, fill? : Byte) -> Self raise Refused
@@ -70,7 +88,8 @@ pub fn MutByteSlice::copy_from(Self, BytesView, at? : Int32) -> Unit raise Refus
 pub fn MutByteSlice::copy_from_slice(Self, Self, at? : Int32) -> Unit raise Refused
 pub fn MutByteSlice::fill(Self, Byte) -> Unit
 pub fn MutByteSlice::from_bytes(BytesView) -> Self
-pub fn MutByteSlice::get(Self, Int32) -> Byte raise Refused
+#callsite(autofill(loc))
+pub fn MutByteSlice::get(Self, Int32, loc~ : SourceLoc) -> Byte raise Refused
 pub fn MutByteSlice::get_f32(Self, Int32, order? : @fixed.Order) -> Float raise Refused
 pub fn MutByteSlice::get_f64(Self, Int32, order? : @fixed.Order) -> Double raise Refused
 pub fn MutByteSlice::get_i16(Self, Int32, order? : @fixed.Order) -> Int32 raise Refused
@@ -100,7 +119,8 @@ pub fn MutByteSlice::put_u256(Self, Int32, Words256, order? : @fixed.Order) -> U
 pub fn MutByteSlice::put_u32(Self, Int32, UInt32, order? : @fixed.Order) -> Unit raise Refused
 pub fn MutByteSlice::put_u64(Self, Int32, UInt64, order? : @fixed.Order) -> Unit raise Refused
 pub fn MutByteSlice::put_u8(Self, Int32, Int32) -> Unit raise Refused
-pub fn MutByteSlice::set(Self, Int32, Byte) -> Unit raise Refused
+#callsite(autofill(loc))
+pub fn MutByteSlice::set(Self, Int32, Byte, loc~ : SourceLoc) -> Unit raise Refused
 #alias("_[_]=_")
 pub fn MutByteSlice::set_at(Self, Int32, Byte) -> Unit
 pub fn MutByteSlice::sub(Self, Int32, end? : Int32) -> Self raise Refused
@@ -108,6 +128,29 @@ pub fn MutByteSlice::to_array(Self) -> FixedArray[Byte]
 pub fn MutByteSlice::to_bytes(Self) -> Bytes
 #alias("_[_:_]")
 pub fn MutByteSlice::view(Self, start? : Int32, end? : Int32) -> Self
+
+pub struct Rope {
+  chunks : Array[BytesView]
+  mut head : Int32
+  mut offset : Int32
+  mut total : Int32
+}
+pub fn Rope::advance(Self, Int32) -> Unit raise Refused
+pub fn Rope::chunk(Self) -> BytesView
+pub fn Rope::is_empty(Self) -> Bool
+pub fn Rope::of(Array[BytesView]) -> Self
+pub fn Rope::push(Self, BytesView) -> Unit
+pub fn Rope::read_bytes(Self, Int32) -> Bytes raise Refused
+pub fn Rope::read_i32(Self, order? : @fixed.Order) -> Int32 raise Refused
+pub fn Rope::read_i64(Self, order? : @fixed.Order) -> Int64 raise Refused
+pub fn Rope::read_leb128(Self) -> UInt64 raise Refused
+pub fn Rope::read_quic(Self) -> UInt64 raise Refused
+pub fn Rope::read_u16(Self, order? : @fixed.Order) -> Int32 raise Refused
+pub fn Rope::read_u32(Self, order? : @fixed.Order) -> UInt32 raise Refused
+pub fn Rope::read_u64(Self, order? : @fixed.Order) -> UInt64 raise Refused
+pub fn Rope::read_u8(Self) -> Int32 raise Refused
+pub fn Rope::remaining(Self) -> Int32
+pub impl Buf for Rope
 
 type SegmentedSource
 pub fn SegmentedSource::of(Array[BytesView]) -> Self raise Refused
@@ -125,6 +168,9 @@ pub fn SliceWriter::write_i16(Self, Int32, order? : @fixed.Order) -> Unit raise 
 pub fn SliceWriter::write_i32(Self, Int32, order? : @fixed.Order) -> Unit raise Refused
 pub fn SliceWriter::write_i64(Self, Int64, order? : @fixed.Order) -> Unit raise Refused
 pub fn SliceWriter::write_i8(Self, Int32) -> Unit raise Refused
+pub fn SliceWriter::write_leb128(Self, UInt64) -> Unit raise Refused
+pub fn SliceWriter::write_leb128_signed(Self, Int64) -> Unit raise Refused
+pub fn SliceWriter::write_quic(Self, UInt64) -> Unit raise Refused
 pub fn SliceWriter::write_slice(Self, MutByteSlice) -> Unit raise Refused
 pub fn SliceWriter::write_u128(Self, Words128, order? : @fixed.Order) -> Unit raise Refused
 pub fn SliceWriter::write_u16(Self, Int32, order? : @fixed.Order) -> Unit raise Refused
@@ -133,21 +179,32 @@ pub fn SliceWriter::write_u256(Self, Words256, order? : @fixed.Order) -> Unit ra
 pub fn SliceWriter::write_u32(Self, UInt32, order? : @fixed.Order) -> Unit raise Refused
 pub fn SliceWriter::write_u64(Self, UInt64, order? : @fixed.Order) -> Unit raise Refused
 pub fn SliceWriter::write_u8(Self, Int32) -> Unit raise Refused
+pub fn SliceWriter::write_vint(Self, UInt64) -> Unit raise Refused
 pub fn SliceWriter::written(Self) -> MutByteSlice
+pub impl BufMut for SliceWriter
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Default, Eq, Hash, @debug.Debug)
 pub(all) struct Words128 {
   hi : UInt64
   lo : UInt64
 }
 pub fn Words128::decode(BytesView, at? : Int32, order? : @fixed.Order) -> Self raise Refused
+pub fn Words128::decode_leb128(BytesView, at? : Int32) -> (Self, Int32) raise Refused
 pub fn Words128::encode(Self, order? : @fixed.Order) -> Bytes
+pub fn Words128::encode_leb128(Self) -> Bytes
 pub fn Words128::from_u64(UInt64) -> Self
+pub fn Words128::is_zero(Self) -> Bool
+pub fn Words128::swap_bytes(Self) -> Self
+pub fn Words128::unzigzag(Self) -> Self
 pub fn Words128::write(Self, @buffer.Buffer, order? : @fixed.Order) -> Unit
 pub fn Words128::zero() -> Self
+pub fn Words128::zigzag(Self) -> Self
+pub impl BitAnd for Words128
+pub impl BitOr for Words128
+pub impl BitXOr for Words128
 pub impl Show for Words128
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Default, Eq, Hash, @debug.Debug)
 pub(all) struct Words256 {
   w3 : UInt64
   w2 : UInt64
@@ -156,14 +213,31 @@ pub(all) struct Words256 {
 }
 pub fn Words256::decode(BytesView, at? : Int32, order? : @fixed.Order) -> Self raise Refused
 pub fn Words256::encode(Self, order? : @fixed.Order) -> Bytes
+pub fn Words256::is_zero(Self) -> Bool
+pub fn Words256::swap_bytes(Self) -> Self
 pub fn Words256::write(Self, @buffer.Buffer, order? : @fixed.Order) -> Unit
 pub fn Words256::zero() -> Self
+pub impl BitAnd for Words256
+pub impl BitOr for Words256
+pub impl BitXOr for Words256
 pub impl Show for Words256
 
 // Type aliases
 pub using @fixed {type Order}
 
 // Traits
+pub(open) trait Buf {
+  fn remaining(Self) -> Int32
+  fn chunk(Self) -> BytesView
+  fn advance(Self, Int32) -> Unit raise Refused
+}
+
+pub(open) trait BufMut {
+  fn remaining_mut(Self) -> Int32
+  fn put_u8_mut(Self, Byte) -> Unit raise Refused
+  fn put_bytes_mut(Self, BytesView) -> Unit raise Refused
+}
+
 pub(open) trait ByteSource {
   fn length(Self) -> Int64
   fn read_at(Self, Int64, MutByteSlice) -> Int32 raise Refused

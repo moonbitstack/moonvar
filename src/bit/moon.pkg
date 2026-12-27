@@ -1,0 +1,6 @@
+// Dual-order (MSB-first / LSB-first) buffered bit reader and writer with
+// Exp-Golomb (ue/se) coding for H.264/HEVC, DEFLATE, Zstd, and container streams.
+
+import {
+  "moonbitlang/core/buffer",
+}

@@ -4,15 +4,25 @@ package "moonbitstack/moonvar/laws"
 // Values
 pub fn law_align_positive(Int32) -> Bool
 
+pub fn law_bit_cursor_advance(Int32, Int32, Int32) -> Bool
+
+pub fn law_bp128_block_bytes(Int32) -> Bool
+
 pub fn law_layout_size_positive(Int32) -> Bool
 
 pub fn law_pod_elem_offset_bounds(Int32, Int32, Int32, Int32) -> Bool
 
 pub fn law_pod_index_in_range(Int32, Int32) -> Bool
 
+pub fn law_quic_tag_partition(Int32) -> Bool
+
 pub fn law_slice_subrange_ordered(Int32, Int32, Int32) -> Bool
 
 pub fn law_varint_len_bounded(Int32) -> Bool
+
+pub fn law_vint_ctz_length(Int32) -> Bool
+
+pub fn law_zigzag_bijection(Int64) -> Bool
 
 // Errors
 

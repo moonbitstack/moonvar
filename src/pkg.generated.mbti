@@ -1,0 +1,53 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonvar"
+
+import {
+  "moonbitstack/moonvar/fixed",
+  "moonbitstack/moonvar/pod",
+  "moonbitstack/moonvar/slice",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @slice {type BytesSource}
+
+pub using @slice {type Chain}
+
+pub using @slice {type Cursor}
+
+pub using @slice {type IoSlice}
+
+pub using @slice {type MutByteSlice}
+
+pub using @fixed {type Order}
+
+pub using @pod {type PodLayout}
+
+pub using @pod {type PodMutView}
+
+pub using @pod {type PodView}
+
+pub using @slice {type Rope}
+
+pub using @slice {type SegmentedSource}
+
+pub using @slice {type SliceWriter}
+
+pub using @slice {type Words128}
+
+pub using @slice {type Words256}
+
+pub using @slice {trait Buf}
+
+pub using @slice {trait BufMut}
+
+pub using @slice {trait ByteSource}
+
+pub using @pod {trait Pod}
+
+// Traits

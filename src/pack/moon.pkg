@@ -1,0 +1,6 @@
+// Batch integer compression: Stream-VByte (Lemire et al., 2018) and
+// BP128 / Delta-BP128 / FOR-BP128 (Lemire & Boytsov, SPE 2015).
+
+import {
+  "moonbitlang/core/buffer",
+}

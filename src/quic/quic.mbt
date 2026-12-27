@@ -68,6 +68,62 @@ pub fn decode(b : BytesView, at~ : Int32 = 0) -> (UInt64, Int32)? {
 }
 
 ///|
+/// Why a strict QUIC varint decode was refused.
+#derive(Eq, Debug)
+pub(all) suberror Refused {
+  Truncated(need~ : Int32, avail~ : Int32)
+  Overlong(len~ : Int32, val~ : UInt64)
+  Overflow(String)
+}
+
+///|
+pub impl Show for Refused with fn output(self, logger) {
+  match self {
+    Truncated(need~, avail~) =>
+      logger.write_string("Truncated(need=\{need}, avail=\{avail})")
+    Overlong(len~, val~) =>
+      logger.write_string("Overlong(len=\{len}, val=\{val})")
+    Overflow(msg) => logger.write_string("Overflow(\{msg})")
+  }
+}
+
+///|
+/// Whether `val` uses the shortest RFC 9000 §16 representation of `len` octets.
+pub fn is_canonical(val : UInt64, len : Int32) -> Bool {
+  val <= max && size(val) == len
+}
+
+///|
+/// Decode a QUIC variable-length integer strictly, raising `Refused` on negative
+/// offset, truncation, or (when `canonical` is true) non-minimal encodings.
+pub fn decode_strict(
+  b : BytesView,
+  at~ : Int32 = 0,
+  canonical~ : Bool = true,
+) -> (UInt64, Int32) raise Refused {
+  if at < 0 {
+    raise Overflow("negative offset \{at}")
+  }
+  let avail = b.length() - at
+  if avail <= 0 {
+    raise Truncated(need=1, avail=if avail < 0 { 0 } else { avail })
+  }
+  let first = b[at].to_int()
+  let length = 1 << (first >> 6)
+  if avail < length {
+    raise Truncated(need=length, avail~)
+  }
+  let mut v = (first & 0x3f).to_uint64()
+  for i = 1; i < length; i = i + 1 {
+    v = (v << 8) | b[at + i].to_int().to_uint64()
+  }
+  if canonical && !is_canonical(v, length) {
+    raise Overlong(len=length, val=v)
+  }
+  (v, length)
+}
+
+///|
 /// How many octets `v` takes, without writing it.
 ///
 /// A writer that has to put a length before a payload needs this: the length field's own

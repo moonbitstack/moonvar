@@ -1,0 +1,58 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonvar/pack"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bit_width_u32(UInt32) -> Int32
+
+pub let block_size : Int32
+
+pub fn ctrl_len(Int32) -> Int32
+
+pub fn decode_bp128(BytesView) -> Array[UInt32] raise Refused
+
+pub fn decode_delta_bp128(BytesView) -> Array[UInt32] raise Refused
+
+pub fn decode_delta_u32(BytesView, BytesView, Int32) -> Array[UInt32] raise Refused
+
+pub fn decode_for_bp128(BytesView) -> Array[UInt32] raise Refused
+
+pub fn decode_u32(BytesView, BytesView, Int32) -> Array[UInt32] raise Refused
+
+pub fn decode_u32_scalar(BytesView, BytesView, Int32) -> Array[UInt32] raise Refused
+
+pub fn encode_bp128(ArrayView[UInt32]) -> Bytes
+
+pub fn encode_delta_bp128(ArrayView[UInt32]) -> Bytes
+
+pub fn encode_delta_u32(ArrayView[UInt32]) -> (Bytes, Bytes)
+
+pub fn encode_for_bp128(ArrayView[UInt32]) -> Bytes
+
+pub fn encode_u32(ArrayView[UInt32]) -> (Bytes, Bytes)
+
+pub fn max_bit_width(ArrayView[UInt32]) -> Int32
+
+pub fn max_encoded_len(Int32) -> Int32
+
+pub fn pack_block128(ArrayView[UInt32], Int32) -> Bytes raise Refused
+
+pub fn unpack_block128(BytesView, Int32) -> Array[UInt32] raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Truncated(need~ : Int32, avail~ : Int32)
+  InvalidWidth(Int32)
+  LengthMismatch(expected~ : Int32, got~ : Int32)
+}
+pub impl Show for Refused
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -76,11 +76,14 @@
 <li><a href="#fixed-size">size</a></li>
 </ol></li></ol>
 <ol><li><a href="#quic-top">quic</a><ol class="sub">
+<li><a href="#quic-is_canonical">is_canonical</a></li>
 <li><a href="#quic-max">max</a></li>
 <li><a href="#quic-encode">encode</a></li>
 <li><a href="#quic-decode">decode</a></li>
+<li><a href="#quic-decode_strict">decode_strict</a></li>
 <li><a href="#quic-write">write</a></li>
 <li><a href="#quic-size">size</a></li>
+<li><a href="#quic-Refused">Refused</a></li>
 </ol></li></ol>
 <ol><li><a href="#prefix-top">prefix</a><ol class="sub">
 <li><a href="#prefix-limit">limit</a></li>
@@ -112,20 +115,28 @@
 <li><a href="#lenenc-Refused">Refused</a></li>
 </ol></li></ol>
 <ol><li><a href="#slice-top">slice</a><ol class="sub">
+<li><a href="#slice-Buf">Buf</a></li>
+<li><a href="#slice-BufMut">BufMut</a></li>
 <li><a href="#slice-ByteSource">ByteSource</a></li>
 <li><a href="#slice-BytesSource">BytesSource</a></li>
+<li><a href="#slice-Chain">Chain</a></li>
 <li><a href="#slice-Cursor">Cursor</a></li>
+<li><a href="#slice-IoSlice">IoSlice</a></li>
 <li><a href="#slice-MutByteSlice">MutByteSlice</a></li>
 <li><a href="#slice-Order">Order</a></li>
+<li><a href="#slice-Rope">Rope</a></li>
 <li><a href="#slice-SegmentedSource">SegmentedSource</a></li>
 <li><a href="#slice-SliceWriter">SliceWriter</a></li>
 <li><a href="#slice-Words128">Words128</a></li>
 <li><a href="#slice-Words256">Words256</a></li>
 <li><a href="#slice-BytesSource-of">BytesSource::of</a></li>
+<li><a href="#slice-Chain-of">Chain::of</a></li>
 <li><a href="#slice-Cursor-of">Cursor::of</a></li>
+<li><a href="#slice-IoSlice-of">IoSlice::of</a></li>
 <li><a href="#slice-MutByteSlice-alloc">MutByteSlice::alloc</a></li>
 <li><a href="#slice-MutByteSlice-from_bytes">MutByteSlice::from_bytes</a></li>
 <li><a href="#slice-MutByteSlice-of">MutByteSlice::of</a></li>
+<li><a href="#slice-Rope-of">Rope::of</a></li>
 <li><a href="#slice-SegmentedSource-of">SegmentedSource::of</a></li>
 <li><a href="#slice-SliceWriter-of">SliceWriter::of</a></li>
 <li><a href="#slice-Words128-from_u64">Words128::from_u64</a></li>
@@ -135,6 +146,7 @@
 <li><a href="#slice-Words256-encode">Words256::encode</a></li>
 <li><a href="#slice-Words128-decode">Words128::decode</a></li>
 <li><a href="#slice-Words256-decode">Words256::decode</a></li>
+<li><a href="#slice-Chain-remaining">Chain::remaining</a></li>
 <li><a href="#slice-Cursor-is_empty">Cursor::is_empty</a></li>
 <li><a href="#slice-Cursor-pos">Cursor::pos</a></li>
 <li><a href="#slice-Cursor-read_bytes">Cursor::read_bytes</a></li>
@@ -153,6 +165,7 @@
 <li><a href="#slice-Cursor-read_u8">Cursor::read_u8</a></li>
 <li><a href="#slice-Cursor-remaining">Cursor::remaining</a></li>
 <li><a href="#slice-Cursor-rest">Cursor::rest</a></li>
+<li><a href="#slice-IoSlice-length">IoSlice::length</a></li>
 <li><a href="#slice-MutByteSlice-get">MutByteSlice::get</a></li>
 <li><a href="#slice-MutByteSlice-get_f32">MutByteSlice::get_f32</a></li>
 <li><a href="#slice-MutByteSlice-get_f64">MutByteSlice::get_f64</a></li>
@@ -169,6 +182,17 @@
 <li><a href="#slice-MutByteSlice-get_u8">MutByteSlice::get_u8</a></li>
 <li><a href="#slice-MutByteSlice-is_empty">MutByteSlice::is_empty</a></li>
 <li><a href="#slice-MutByteSlice-length">MutByteSlice::length</a></li>
+<li><a href="#slice-Rope-is_empty">Rope::is_empty</a></li>
+<li><a href="#slice-Rope-read_bytes">Rope::read_bytes</a></li>
+<li><a href="#slice-Rope-read_i32">Rope::read_i32</a></li>
+<li><a href="#slice-Rope-read_i64">Rope::read_i64</a></li>
+<li><a href="#slice-Rope-read_leb128">Rope::read_leb128</a></li>
+<li><a href="#slice-Rope-read_quic">Rope::read_quic</a></li>
+<li><a href="#slice-Rope-read_u16">Rope::read_u16</a></li>
+<li><a href="#slice-Rope-read_u32">Rope::read_u32</a></li>
+<li><a href="#slice-Rope-read_u64">Rope::read_u64</a></li>
+<li><a href="#slice-Rope-read_u8">Rope::read_u8</a></li>
+<li><a href="#slice-Rope-remaining">Rope::remaining</a></li>
 <li><a href="#slice-SliceWriter-pos">SliceWriter::pos</a></li>
 <li><a href="#slice-SliceWriter-remaining">SliceWriter::remaining</a></li>
 <li><a href="#slice-read_bytes_at">read_bytes_at</a></li>
@@ -202,6 +226,9 @@
 <li><a href="#slice-SliceWriter-write_i32">SliceWriter::write_i32</a></li>
 <li><a href="#slice-SliceWriter-write_i64">SliceWriter::write_i64</a></li>
 <li><a href="#slice-SliceWriter-write_i8">SliceWriter::write_i8</a></li>
+<li><a href="#slice-SliceWriter-write_leb128">SliceWriter::write_leb128</a></li>
+<li><a href="#slice-SliceWriter-write_leb128_signed">SliceWriter::write_leb128_signed</a></li>
+<li><a href="#slice-SliceWriter-write_quic">SliceWriter::write_quic</a></li>
 <li><a href="#slice-SliceWriter-write_slice">SliceWriter::write_slice</a></li>
 <li><a href="#slice-SliceWriter-write_u128">SliceWriter::write_u128</a></li>
 <li><a href="#slice-SliceWriter-write_u16">SliceWriter::write_u16</a></li>
@@ -210,18 +237,33 @@
 <li><a href="#slice-SliceWriter-write_u32">SliceWriter::write_u32</a></li>
 <li><a href="#slice-SliceWriter-write_u64">SliceWriter::write_u64</a></li>
 <li><a href="#slice-SliceWriter-write_u8">SliceWriter::write_u8</a></li>
+<li><a href="#slice-SliceWriter-write_vint">SliceWriter::write_vint</a></li>
 <li><a href="#slice-SliceWriter-written">SliceWriter::written</a></li>
 <li><a href="#slice-Words128-write">Words128::write</a></li>
 <li><a href="#slice-Words256-write">Words256::write</a></li>
+<li><a href="#slice-Chain-advance">Chain::advance</a></li>
+<li><a href="#slice-Chain-chunk">Chain::chunk</a></li>
 <li><a href="#slice-Cursor-seek">Cursor::seek</a></li>
 <li><a href="#slice-Cursor-skip">Cursor::skip</a></li>
+<li><a href="#slice-IoSlice-as_bytes">IoSlice::as_bytes</a></li>
 <li><a href="#slice-MutByteSlice-at">MutByteSlice::at</a></li>
 <li><a href="#slice-MutByteSlice-set_at">MutByteSlice::set_at</a></li>
 <li><a href="#slice-MutByteSlice-sub">MutByteSlice::sub</a></li>
 <li><a href="#slice-MutByteSlice-to_array">MutByteSlice::to_array</a></li>
 <li><a href="#slice-MutByteSlice-to_bytes">MutByteSlice::to_bytes</a></li>
 <li><a href="#slice-MutByteSlice-view">MutByteSlice::view</a></li>
+<li><a href="#slice-Rope-advance">Rope::advance</a></li>
+<li><a href="#slice-Rope-chunk">Rope::chunk</a></li>
+<li><a href="#slice-Rope-push">Rope::push</a></li>
 <li><a href="#slice-SliceWriter-seek">SliceWriter::seek</a></li>
+<li><a href="#slice-Words128-decode_leb128">Words128::decode_leb128</a></li>
+<li><a href="#slice-Words128-encode_leb128">Words128::encode_leb128</a></li>
+<li><a href="#slice-Words128-is_zero">Words128::is_zero</a></li>
+<li><a href="#slice-Words128-swap_bytes">Words128::swap_bytes</a></li>
+<li><a href="#slice-Words128-unzigzag">Words128::unzigzag</a></li>
+<li><a href="#slice-Words128-zigzag">Words128::zigzag</a></li>
+<li><a href="#slice-Words256-is_zero">Words256::is_zero</a></li>
+<li><a href="#slice-Words256-swap_bytes">Words256::swap_bytes</a></li>
 <li><a href="#slice-Refused">Refused</a></li>
 </ol></li></ol>
   </aside>
@@ -235,7 +277,7 @@
         compiler reports for the package, and the note under it is the one written beside the
         code; both come from the sources in this repository.
       </p>
-      <p class="tiny dim" style="margin-top:0.8rem">6 packages · 168 public items</p>
+      <p class="tiny dim" style="margin-top:0.8rem">6 packages · 210 public items</p>
     </header>
 
     <div class="api-filter">
@@ -404,6 +446,11 @@
 <div class="band-head"><h2>quic</h2><span class="route">moonbitstack/moonvar/quic</span></div>
 <p>RFC 9000 §16. Two bits name the width, sixty-two carry the value.</p>
 <h4 class="group">Values</h4>
+<div class="entry" id="quic-is_canonical">
+<h3><span class="kind">fn</span>is_canonical</h3>
+<p>Whether <code>val</code> uses the shortest RFC 9000 §16 representation of <code>len</code> octets.</p>
+<pre class="sig">pub fn is_canonical(UInt64, Int32) -&gt; Bool</pre>
+</div>
 <div class="entry" id="quic-max">
 <h3><span class="kind">let</span>max</h3>
 <p>The largest value the encoding can carry: sixty-two bits (RFC 9000 §16).</p>
@@ -421,6 +468,11 @@
 <p>Decode a QUIC variable-length integer at <code>at</code>, returning its value and the number of bytes it occupied, or <code>None</code> when the bytes from <code>at</code> are fewer than the length its first byte's prefix declares.</p>
 <pre class="sig">pub fn decode(BytesView, at? : Int32) -&gt; (UInt64, Int32)?</pre>
 </div>
+<div class="entry" id="quic-decode_strict">
+<h3><span class="kind">fn</span>decode_strict</h3>
+<p>Decode a QUIC variable-length integer strictly, raising <code>Refused</code> on negative offset, truncation, or (when <code>canonical</code> is true) non-minimal encodings.</p>
+<pre class="sig">pub fn decode_strict(BytesView, at? : Int32, canonical? : Bool) -&gt; (UInt64, Int32) raise Refused</pre>
+</div>
 <h4 class="group">Writers</h4>
 <div class="entry" id="quic-write">
 <h3><span class="kind">fn</span>write</h3>
@@ -432,6 +484,14 @@
 <h3><span class="kind">fn</span>size</h3>
 <p>How many octets <code>v</code> takes, without writing it. A writer that has to put a length before a payload needs this: the length field's own size is part of what it describes, and measuring twice is cheaper than writing twice.</p>
 <pre class="sig">pub fn size(UInt64) -&gt; Int32</pre>
+</div>
+<h4 class="group">Errors</h4>
+<div class="entry" id="quic-Refused">
+<h3><span class="kind er">error</span>Refused</h3>
+<p>Why a strict QUIC varint decode was refused.</p>
+<pre class="sig">pub(all) suberror Refused {</pre>
+<ul class="variants"><li>Truncated(need~ : Int32, avail~ : Int32)</li><li>Overlong(len~ : Int32, val~ : UInt64)</li><li>Overflow(String)</li></ul>
+<p>Implements <code>Show</code>.</p>
 </div>
 </section>
 <section class="band" id="prefix-top">
@@ -588,6 +648,18 @@
 <div class="band-head"><h2>slice</h2><span class="route">moonbitstack/moonvar/slice</span></div>
 <p>Zero-copy mutable byte slices, 128/256-bit multi-word integers, bounded binary cursors/writers, and 64-bit segmented byte sources.</p>
 <h4 class="group">Traits</h4>
+<div class="entry" id="slice-Buf">
+<h3><span class="kind">trait</span>Buf</h3>
+<p>Read-only scatter-gather buffer contract over one or more contiguous chunks.</p>
+<pre class="sig">pub(open) trait Buf {</pre>
+<ul class="variants"><li>fn remaining(Self) -&gt; Int32</li><li>fn chunk(Self) -&gt; BytesView</li><li>fn advance(Self, Int32) -&gt; Unit raise Refused</li></ul>
+</div>
+<div class="entry" id="slice-BufMut">
+<h3><span class="kind">trait</span>BufMut</h3>
+<p>Writable bounded buffer contract supporting sequential byte emission.</p>
+<pre class="sig">pub(open) trait BufMut {</pre>
+<ul class="variants"><li>fn remaining_mut(Self) -&gt; Int32</li><li>fn put_u8_mut(Self, Byte) -&gt; Unit raise Refused</li><li>fn put_bytes_mut(Self, BytesView) -&gt; Unit raise Refused</li></ul>
+</div>
 <div class="entry" id="slice-ByteSource">
 <h3><span class="kind">trait</span>ByteSource</h3>
 <p>Random-access, positional byte source backed by 64-bit offsets. Streaming readers (<code>mooncsv</code>, container demuxers, protocol parsers) read chunks directly into caller-owned <code>MutByteSlice</code> windows without forcing whole-payload copies.</p>
@@ -601,10 +673,24 @@
 <pre class="sig">type BytesSource</pre>
 <p>Implements <code>ByteSource</code>.</p>
 </div>
+<div class="entry" id="slice-Chain">
+<h3><span class="kind ty">struct</span>Chain</h3>
+<p>Zero-copy concatenation of two <code>Buf</code> values presented as a single logical stream.</p>
+<pre class="sig">pub struct Chain {</pre>
+<ul class="variants"><li>first : &amp;Buf</li><li>second : &amp;Buf</li></ul>
+<p>Implements <code>Buf</code>.</p>
+</div>
 <div class="entry" id="slice-Cursor">
 <h3><span class="kind ty">struct</span>Cursor</h3>
 <p>Forward bounded reader over an immutable <code>BytesView</code>. Failed reads raise <code>Refused</code> before advancing the cursor so callers can inspect or retry safely.</p>
 <pre class="sig">type Cursor</pre>
+<p>Implements <code>Buf</code>.</p>
+</div>
+<div class="entry" id="slice-IoSlice">
+<h3><span class="kind ty">struct</span>IoSlice</h3>
+<p>Scatter-gather slice descriptor pairing a byte view for vectored I/O APIs.</p>
+<pre class="sig">pub struct IoSlice {</pre>
+<ul class="variants"><li>view : BytesView</li></ul>
 </div>
 <div class="entry" id="slice-MutByteSlice">
 <h3><span class="kind ty">struct</span>MutByteSlice</h3>
@@ -616,6 +702,13 @@
 
 <pre class="sig">pub using @fixed {type Order}</pre>
 </div>
+<div class="entry" id="slice-Rope">
+<h3><span class="kind ty">struct</span>Rope</h3>
+<p>Discontiguous queue of byte chunks implementing <code>Buf</code> and cross-chunk scalar decoding.</p>
+<pre class="sig">pub struct Rope {</pre>
+<ul class="variants"><li>chunks : Array[BytesView]</li><li>mut head : Int32</li><li>mut offset : Int32</li><li>mut total : Int32</li></ul>
+<p>Implements <code>Buf</code>.</p>
+</div>
 <div class="entry" id="slice-SegmentedSource">
 <h3><span class="kind ty">struct</span>SegmentedSource</h3>
 <p>Discontiguous sequence of byte views presented as one virtual 64-bit <code>ByteSource</code>. Uses binary search over cumulative 64-bit end offsets so cross-segment reads run in <code>O(log segments + copied_bytes)</code> without flattening the segments first.</p>
@@ -626,20 +719,21 @@
 <h3><span class="kind ty">struct</span>SliceWriter</h3>
 <p>Forward bounded writer into a caller-owned <code>MutByteSlice</code>.</p>
 <pre class="sig">type SliceWriter</pre>
+<p>Implements <code>BufMut</code>.</p>
 </div>
 <div class="entry" id="slice-Words128">
 <h3><span class="kind ty">struct</span>Words128</h3>
 <p>Two 64-bit words holding an unsigned 128-bit integer (<code>hi</code> most significant).</p>
 <pre class="sig">pub(all) struct Words128 {</pre>
 <ul class="variants"><li>hi : UInt64</li><li>lo : UInt64</li></ul>
-<p>Implements <code>Show</code>.</p>
+<p>Implements <code>BitAnd</code>, <code>BitOr</code>, <code>BitXOr</code>, <code>Show</code>.</p>
 </div>
 <div class="entry" id="slice-Words256">
 <h3><span class="kind ty">struct</span>Words256</h3>
 <p>Four 64-bit words holding an unsigned 256-bit integer (<code>w3</code> most significant).</p>
 <pre class="sig">pub(all) struct Words256 {</pre>
 <ul class="variants"><li>w3 : UInt64</li><li>w2 : UInt64</li><li>w1 : UInt64</li><li>w0 : UInt64</li></ul>
-<p>Implements <code>Show</code>.</p>
+<p>Implements <code>BitAnd</code>, <code>BitOr</code>, <code>BitXOr</code>, <code>Show</code>.</p>
 </div>
 <h4 class="group">Constructors</h4>
 <div class="entry" id="slice-BytesSource-of">
@@ -647,10 +741,20 @@
 <p>Wrap immutable bytes as a positional <code>ByteSource</code>.</p>
 <pre class="sig">pub fn BytesSource::of(BytesView) -&gt; Self</pre>
 </div>
+<div class="entry" id="slice-Chain-of">
+<h3><span class="kind">method</span>Chain::of</h3>
+<p>Chain <code>first</code> followed by <code>second</code> without copying either buffer.</p>
+<pre class="sig">pub fn Chain::of(&amp;Buf, &amp;Buf) -&gt; Self</pre>
+</div>
 <div class="entry" id="slice-Cursor-of">
 <h3><span class="kind">method</span>Cursor::of</h3>
 <p>Create a <code>Cursor</code> positioned at byte 0 of <code>data</code>.</p>
 <pre class="sig">pub fn Cursor::of(BytesView) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-IoSlice-of">
+<h3><span class="kind">method</span>IoSlice::of</h3>
+<p>Wrap a <code>BytesView</code> as an <code>IoSlice</code>.</p>
+<pre class="sig">pub fn IoSlice::of(BytesView) -&gt; Self</pre>
 </div>
 <div class="entry" id="slice-MutByteSlice-alloc">
 <h3><span class="kind">method</span>MutByteSlice::alloc</h3>
@@ -666,6 +770,11 @@
 <h3><span class="kind">method</span>MutByteSlice::of</h3>
 <p>Wrap an entire <code>FixedArray[Byte]</code> as a <code>MutByteSlice</code> without copying.</p>
 <pre class="sig">pub fn MutByteSlice::of(FixedArray[Byte]) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Rope-of">
+<h3><span class="kind">method</span>Rope::of</h3>
+<p>Construct a <code>Rope</code> from an ordered array of byte chunks without flattening.</p>
+<pre class="sig">pub fn Rope::of(Array[BytesView]) -&gt; Self</pre>
 </div>
 <div class="entry" id="slice-SegmentedSource-of">
 <h3><span class="kind">method</span>SegmentedSource::of</h3>
@@ -715,6 +824,11 @@
 <pre class="sig">pub fn Words256::decode(BytesView, at? : Int32, order? : @fixed.Order) -&gt; Self raise Refused</pre>
 </div>
 <h4 class="group">Readers</h4>
+<div class="entry" id="slice-Chain-remaining">
+<h3><span class="kind">method</span>Chain::remaining</h3>
+
+<pre class="sig">pub fn Chain::remaining(Self) -&gt; Int32</pre>
+</div>
 <div class="entry" id="slice-Cursor-is_empty">
 <h3><span class="kind">method</span>Cursor::is_empty</h3>
 <p>Whether all bytes have been read.</p>
@@ -805,10 +919,15 @@
 <p>Return the remaining unread view without advancing the cursor.</p>
 <pre class="sig">pub fn Cursor::rest(Self) -&gt; BytesView</pre>
 </div>
+<div class="entry" id="slice-IoSlice-length">
+<h3><span class="kind">method</span>IoSlice::length</h3>
+<p>Length of the descriptor in bytes.</p>
+<pre class="sig">pub fn IoSlice::length(Self) -&gt; Int32</pre>
+</div>
 <div class="entry" id="slice-MutByteSlice-get">
 <h3><span class="kind">method</span>MutByteSlice::get</h3>
 <p>Read a single byte at <code>index</code> with bounds checking.</p>
-<pre class="sig">pub fn MutByteSlice::get(Self, Int32) -&gt; Byte raise Refused</pre>
+<pre class="sig">pub fn MutByteSlice::get(Self, Int32, loc~ : SourceLoc) -&gt; Byte raise Refused</pre>
 </div>
 <div class="entry" id="slice-MutByteSlice-get_f32">
 <h3><span class="kind">method</span>MutByteSlice::get_f32</h3>
@@ -837,7 +956,7 @@
 </div>
 <div class="entry" id="slice-MutByteSlice-get_i8">
 <h3><span class="kind">method</span>MutByteSlice::get_i8</h3>
-<p>Read a signed 8-bit integer at <code>at</code> as <code>Int</code>.</p>
+<p>Read a signed 8-bit integer at <code>at</code>.</p>
 <pre class="sig">pub fn MutByteSlice::get_i8(Self, Int32) -&gt; Int32 raise Refused</pre>
 </div>
 <div class="entry" id="slice-MutByteSlice-get_u128">
@@ -884,6 +1003,61 @@
 <h3><span class="kind">method</span>MutByteSlice::length</h3>
 <p>Length of the mutable slice in bytes.</p>
 <pre class="sig">pub fn MutByteSlice::length(Self) -&gt; Int32</pre>
+</div>
+<div class="entry" id="slice-Rope-is_empty">
+<h3><span class="kind">method</span>Rope::is_empty</h3>
+<p>Whether no unread bytes remain.</p>
+<pre class="sig">pub fn Rope::is_empty(Self) -&gt; Bool</pre>
+</div>
+<div class="entry" id="slice-Rope-read_bytes">
+<h3><span class="kind">method</span>Rope::read_bytes</h3>
+<p>Collect <code>n</code> bytes from the rope into a contiguous <code>Bytes</code> (fast path avoids copy loop only when a single chunk satisfies <code>n</code>, matching <code>Cursor</code> byte-for-byte).</p>
+<pre class="sig">pub fn Rope::read_bytes(Self, Int32) -&gt; Bytes raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_i32">
+<h3><span class="kind">method</span>Rope::read_i32</h3>
+<p>Read a signed 32-bit integer across chunks.</p>
+<pre class="sig">pub fn Rope::read_i32(Self, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_i64">
+<h3><span class="kind">method</span>Rope::read_i64</h3>
+<p>Read a signed 64-bit integer across chunks.</p>
+<pre class="sig">pub fn Rope::read_i64(Self, order? : @fixed.Order) -&gt; Int64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_leb128">
+<h3><span class="kind">method</span>Rope::read_leb128</h3>
+<p>Read an unsigned LEB128 varint across chunk boundaries.</p>
+<pre class="sig">pub fn Rope::read_leb128(Self) -&gt; UInt64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_quic">
+<h3><span class="kind">method</span>Rope::read_quic</h3>
+<p>Read an RFC 9000 §16 QUIC varint across chunk boundaries.</p>
+<pre class="sig">pub fn Rope::read_quic(Self) -&gt; UInt64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_u16">
+<h3><span class="kind">method</span>Rope::read_u16</h3>
+<p>Read an unsigned 16-bit integer across chunks.</p>
+<pre class="sig">pub fn Rope::read_u16(Self, order? : @fixed.Order) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_u32">
+<h3><span class="kind">method</span>Rope::read_u32</h3>
+<p>Read an unsigned 32-bit integer across chunks.</p>
+<pre class="sig">pub fn Rope::read_u32(Self, order? : @fixed.Order) -&gt; UInt32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_u64">
+<h3><span class="kind">method</span>Rope::read_u64</h3>
+<p>Read an unsigned 64-bit integer across chunks.</p>
+<pre class="sig">pub fn Rope::read_u64(Self, order? : @fixed.Order) -&gt; UInt64 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-read_u8">
+<h3><span class="kind">method</span>Rope::read_u8</h3>
+<p>Read an unsigned 8-bit integer across chunks.</p>
+<pre class="sig">pub fn Rope::read_u8(Self) -&gt; Int32 raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-remaining">
+<h3><span class="kind">method</span>Rope::remaining</h3>
+<p>Number of unread bytes across all remaining chunks.</p>
+<pre class="sig">pub fn Rope::remaining(Self) -&gt; Int32</pre>
 </div>
 <div class="entry" id="slice-SliceWriter-pos">
 <h3><span class="kind">method</span>SliceWriter::pos</h3>
@@ -1014,7 +1188,7 @@
 <div class="entry" id="slice-MutByteSlice-set">
 <h3><span class="kind">method</span>MutByteSlice::set</h3>
 <p>Write a single byte at <code>index</code> with bounds checking.</p>
-<pre class="sig">pub fn MutByteSlice::set(Self, Int32, Byte) -&gt; Unit raise Refused</pre>
+<pre class="sig">pub fn MutByteSlice::set(Self, Int32, Byte, loc~ : SourceLoc) -&gt; Unit raise Refused</pre>
 </div>
 <div class="entry" id="slice-SliceWriter-write_bytes">
 <h3><span class="kind">method</span>SliceWriter::write_bytes</h3>
@@ -1050,6 +1224,21 @@
 <h3><span class="kind">method</span>SliceWriter::write_i8</h3>
 <p>Write a signed 8-bit integer.</p>
 <pre class="sig">pub fn SliceWriter::write_i8(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_leb128">
+<h3><span class="kind">method</span>SliceWriter::write_leb128</h3>
+<p>Write an unsigned 64-bit value in LEB128 form without heap allocation.</p>
+<pre class="sig">pub fn SliceWriter::write_leb128(Self, UInt64) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_leb128_signed">
+<h3><span class="kind">method</span>SliceWriter::write_leb128_signed</h3>
+<p>Write a signed 64-bit value in two's-complement SLEB128 form without allocation.</p>
+<pre class="sig">pub fn SliceWriter::write_leb128_signed(Self, Int64) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-SliceWriter-write_quic">
+<h3><span class="kind">method</span>SliceWriter::write_quic</h3>
+<p>Write an RFC 9000 §16 QUIC variable-length integer in place without allocation.</p>
+<pre class="sig">pub fn SliceWriter::write_quic(Self, UInt64) -&gt; Unit raise Refused</pre>
 </div>
 <div class="entry" id="slice-SliceWriter-write_slice">
 <h3><span class="kind">method</span>SliceWriter::write_slice</h3>
@@ -1091,6 +1280,11 @@
 <p>Write an unsigned 8-bit integer.</p>
 <pre class="sig">pub fn SliceWriter::write_u8(Self, Int32) -&gt; Unit raise Refused</pre>
 </div>
+<div class="entry" id="slice-SliceWriter-write_vint">
+<h3><span class="kind">method</span>SliceWriter::write_vint</h3>
+<p>Write a trailing-zero prefix varint (vint64 style, 1..=9 bytes) without allocation.</p>
+<pre class="sig">pub fn SliceWriter::write_vint(Self, UInt64) -&gt; Unit raise Refused</pre>
+</div>
 <div class="entry" id="slice-SliceWriter-written">
 <h3><span class="kind">method</span>SliceWriter::written</h3>
 <p>Return the written prefix <code>[0, pos)</code> as a <code>MutByteSlice</code>.</p>
@@ -1107,6 +1301,16 @@
 <pre class="sig">pub fn Words256::write(Self, @buffer.Buffer, order? : @fixed.Order) -&gt; Unit</pre>
 </div>
 <h4 class="group">Operations</h4>
+<div class="entry" id="slice-Chain-advance">
+<h3><span class="kind">method</span>Chain::advance</h3>
+
+<pre class="sig">pub fn Chain::advance(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-Chain-chunk">
+<h3><span class="kind">method</span>Chain::chunk</h3>
+
+<pre class="sig">pub fn Chain::chunk(Self) -&gt; BytesView</pre>
+</div>
 <div class="entry" id="slice-Cursor-seek">
 <h3><span class="kind">method</span>Cursor::seek</h3>
 <p>Move the cursor to an absolute byte offset.</p>
@@ -1116,6 +1320,11 @@
 <h3><span class="kind">method</span>Cursor::skip</h3>
 <p>Advance the cursor by <code>n</code> bytes without allocating.</p>
 <pre class="sig">pub fn Cursor::skip(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-IoSlice-as_bytes">
+<h3><span class="kind">method</span>IoSlice::as_bytes</h3>
+<p>Underlying byte view.</p>
+<pre class="sig">pub fn IoSlice::as_bytes(Self) -&gt; BytesView</pre>
 </div>
 <div class="entry" id="slice-MutByteSlice-at">
 <h3><span class="kind">method</span>MutByteSlice::at</h3>
@@ -1147,10 +1356,65 @@
 <p>Return a clamped zero-copy sub-slice (<code>slice[start:end]</code>).</p>
 <pre class="sig">pub fn MutByteSlice::view(Self, start? : Int32, end? : Int32) -&gt; Self</pre>
 </div>
+<div class="entry" id="slice-Rope-advance">
+<h3><span class="kind">method</span>Rope::advance</h3>
+<p>Advance the rope by <code>cnt</code> bytes across chunk boundaries.</p>
+<pre class="sig">pub fn Rope::advance(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-Rope-chunk">
+<h3><span class="kind">method</span>Rope::chunk</h3>
+<p>Current contiguous head chunk view.</p>
+<pre class="sig">pub fn Rope::chunk(Self) -&gt; BytesView</pre>
+</div>
+<div class="entry" id="slice-Rope-push">
+<h3><span class="kind">method</span>Rope::push</h3>
+<p>Append a non-empty chunk to the tail of the rope.</p>
+<pre class="sig">pub fn Rope::push(Self, BytesView) -&gt; Unit</pre>
+</div>
 <div class="entry" id="slice-SliceWriter-seek">
 <h3><span class="kind">method</span>SliceWriter::seek</h3>
 <p>Move the write position to <code>pos</code>.</p>
 <pre class="sig">pub fn SliceWriter::seek(Self, Int32) -&gt; Unit raise Refused</pre>
+</div>
+<div class="entry" id="slice-Words128-decode_leb128">
+<h3><span class="kind">method</span>Words128::decode_leb128</h3>
+<p>Decode an unsigned LEB128 <code>Words128</code> from <code>data</code> at <code>at</code> (max 19 octets).</p>
+<pre class="sig">pub fn Words128::decode_leb128(BytesView, at? : Int32) -&gt; (Self, Int32) raise Refused</pre>
+</div>
+<div class="entry" id="slice-Words128-encode_leb128">
+<h3><span class="kind">method</span>Words128::encode_leb128</h3>
+<p>Encode a <code>Words128</code> as unsigned LEB128 (up to 19 octets).</p>
+<pre class="sig">pub fn Words128::encode_leb128(Self) -&gt; Bytes</pre>
+</div>
+<div class="entry" id="slice-Words128-is_zero">
+<h3><span class="kind">method</span>Words128::is_zero</h3>
+<p>Whether both 64-bit limbs are zero.</p>
+<pre class="sig">pub fn Words128::is_zero(Self) -&gt; Bool</pre>
+</div>
+<div class="entry" id="slice-Words128-swap_bytes">
+<h3><span class="kind">method</span>Words128::swap_bytes</h3>
+<p>Reverse the byte order of the 128-bit value.</p>
+<pre class="sig">pub fn Words128::swap_bytes(Self) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Words128-unzigzag">
+<h3><span class="kind">method</span>Words128::unzigzag</h3>
+<p>Unfold a ZigZag-encoded <code>Words128</code> back to two's-complement signed form.</p>
+<pre class="sig">pub fn Words128::unzigzag(Self) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Words128-zigzag">
+<h3><span class="kind">method</span>Words128::zigzag</h3>
+<p>Fold a two's-complement 128-bit signed value onto an unsigned <code>Words128</code>.</p>
+<pre class="sig">pub fn Words128::zigzag(Self) -&gt; Self</pre>
+</div>
+<div class="entry" id="slice-Words256-is_zero">
+<h3><span class="kind">method</span>Words256::is_zero</h3>
+<p>Whether all four 64-bit limbs are zero.</p>
+<pre class="sig">pub fn Words256::is_zero(Self) -&gt; Bool</pre>
+</div>
+<div class="entry" id="slice-Words256-swap_bytes">
+<h3><span class="kind">method</span>Words256::swap_bytes</h3>
+<p>Reverse the byte order of the 256-bit value.</p>
+<pre class="sig">pub fn Words256::swap_bytes(Self) -&gt; Self</pre>
 </div>
 <h4 class="group">Errors</h4>
 <div class="entry" id="slice-Refused">
@@ -1167,7 +1431,7 @@
 
 <footer class="site">
   <div class="wrap foot">
-    <span>moonvar <!-- version -->0.5.0<!-- /version --> · Apache-2.0</span>
+    <span>moonvar <!-- version -->0.6.0<!-- /version --> · Apache-2.0</span>
     <nav aria-label="Elsewhere">
       <a href="https://github.com/moonbitstack/moonvar">GitHub</a>
       <a href="https://mooncakes.io/docs/moonbitstack/moonvar">mooncakes</a>
